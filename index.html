@@ -1,0 +1,3822 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarierKu Deck — Media PowerPoint Interaktif Layanan Informasi Karier SMA</title>
+  <meta name="description" content="Media PowerPoint Interaktif untuk Layanan Informasi Karier Siswa SMA berbasis Teori Holland (RIASEC), Teori Super, SCCT, dan Prinsip Multimedia Mayer." />
+
+  <!-- Google Fonts: Fredoka (500, 600, 700) + Nunito (600, 700, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'system-ui', 'sans-serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cobalt: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              400: '#60A5FA',
+              500: '#2563EB',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+            },
+            sunshine: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            navy: {
+              900: '#0F2140',
+              700: '#243B61',
+              500: '#4A628A',
+              400: '#6B82A8',
+              300: '#8FA5C7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 UMD, Babel Standalone & Supabase JS v2 -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background: linear-gradient(180deg, #FDF7E4 0%, #FFFDF5 65%, #F2F7FF 100%);
+      color: #0F2140;
+      font-family: 'Nunito', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* Warm Cream-Ivory Sky & Pastel Blue Rolling Hills Backdrop */
+    .scenic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(180deg, #FDF7E4 0%, #FFFDF5 65%, #F2F7FF 100%);
+    }
+
+    .cloud-a { animation: cloudDriftA 44s ease-in-out infinite alternate; }
+    .cloud-b { animation: cloudDriftB 56s ease-in-out infinite alternate; }
+    @keyframes cloudDriftA {
+      0% { transform: translateX(-18px) translateY(0px); }
+      100% { transform: translateX(38px) translateY(-6px); }
+    }
+    @keyframes cloudDriftB {
+      0% { transform: translateX(24px) translateY(0px); }
+      100% { transform: translateX(-32px) translateY(6px); }
+    }
+
+    .sparkle-twinkle { animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .aero-float { animation: aeroFloat 3.4s ease-in-out infinite; }
+    @keyframes aeroFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .aero-jump { animation: aeroJump 0.52s var(--ease-spring); }
+    @keyframes aeroJump {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-16px) scale(1.08); }
+      70% { transform: translateY(2px) scale(0.96); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Sticker Outlined Logo Text */
+    .logo-sticker-blue {
+      color: #2563EB;
+      -webkit-text-stroke: 1.5px #0F2140;
+      paint-order: stroke fill;
+      text-shadow: 0 2.5px 0 #0F2140;
+    }
+    .logo-sticker-amber {
+      color: #F59E0B;
+      -webkit-text-stroke: 1.5px #0F2140;
+      paint-order: stroke fill;
+      text-shadow: 0 2.5px 0 #0F2140;
+    }
+
+    /* Cartoon Sticker SVG Drop Shadow */
+    .sticker-svg {
+      filter: drop-shadow(0 4px 0 rgba(15, 33, 64, 0.14));
+    }
+
+    /* Pillowy 3D Floating Navbar & Bottom Dock */
+    .pillowy-nav {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 0 rgba(196, 214, 242, 0.8),
+        0 10px 26px rgba(15, 33, 64, 0.10),
+        0 3px 6px rgba(15, 33, 64, 0.06);
+    }
+
+    /* Pillowy 3D Main Slide Stage */
+    .pillowy-stage {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+      border-radius: 26px;
+      border: 1.5px solid #E5EEF9;
+      border-bottom: 5px solid #D6E4F7;
+      box-shadow:
+        0 14px 32px rgba(15, 33, 64, 0.09),
+        0 4px 12px rgba(37, 99, 235, 0.05),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Pillowy 3D Glossy White Card */
+    .pillowy-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+      border-radius: 24px;
+      border: 1.5px solid #E5EEF9;
+      border-bottom: 4px solid #DBE7F8;
+      box-shadow:
+        0 12px 26px rgba(15, 33, 64, 0.08),
+        0 4px 10px rgba(37, 99, 235, 0.05),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-smooth), border-color 0.18s ease;
+    }
+
+    /* Pillowy 3D Tile */
+    .pillowy-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+      border-radius: 18px;
+      border: 1.5px solid #E2ECF9;
+      border-bottom: 4px solid #D3E2F7;
+      box-shadow:
+        0 6px 14px rgba(15, 33, 64, 0.06),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.18s var(--ease-spring), border-color 0.16s ease, box-shadow 0.18s ease;
+    }
+    .pillowy-tile:hover {
+      transform: translateY(-2.5px);
+      border-color: #93C5FD;
+      border-bottom-color: #60A5FA;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.13), inset 0 2px 0 #FFFFFF;
+    }
+    .pillowy-tile-active {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #F59E0B;
+      border-bottom: 4px solid #D97706;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.22), inset 0 2px 0 #FFFFFF;
+    }
+
+    /* Pillowy 3D Glossy Buttons */
+    .btn-pillowy {
+      position: relative;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 600;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s var(--ease-smooth), box-shadow 0.12s var(--ease-smooth), filter 0.15s ease;
+    }
+    .btn-pillowy:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1.5px);
+    }
+    .btn-pillowy:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-pillowy:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-pillowy-blue {
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #60A5FA 0%, #2563EB 48%, #1D4ED8 100%);
+      border: 1.5px solid #1D4ED8;
+      box-shadow:
+        0 4px 0 #1E40AF,
+        0 8px 18px rgba(37, 99, 235, 0.30),
+        inset 0 2px 1px rgba(255, 255, 255, 0.55);
+    }
+    .btn-pillowy-blue:active:not(:disabled) {
+      box-shadow:
+        0 1.5px 0 #1E40AF,
+        0 4px 10px rgba(37, 99, 235, 0.24),
+        inset 0 2px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-pillowy-amber {
+      color: #0F2140;
+      background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 52%, #D97706 100%);
+      border: 1.5px solid #D97706;
+      box-shadow:
+        0 4px 0 #B45309,
+        0 8px 18px rgba(245, 158, 11, 0.32),
+        inset 0 2px 1px rgba(255, 255, 255, 0.65);
+    }
+    .btn-pillowy-amber:active:not(:disabled) {
+      box-shadow:
+        0 1.5px 0 #B45309,
+        0 4px 10px rgba(245, 158, 11, 0.24),
+        inset 0 2px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-pillowy-white {
+      color: #0F2140;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EDF2FA 100%);
+      border: 1.5px solid #D6E3F4;
+      box-shadow:
+        0 3.5px 0 #CBD5E1,
+        0 6px 14px rgba(15, 33, 64, 0.08),
+        inset 0 2px 0 #FFFFFF;
+    }
+    .btn-pillowy-white:active:not(:disabled) {
+      box-shadow:
+        0 1px 0 #CBD5E1,
+        0 2px 6px rgba(15, 33, 64, 0.06),
+        inset 0 2px 0 #FFFFFF;
+    }
+
+    .btn-pillowy-danger {
+      color: #B91C1C;
+      background: linear-gradient(180deg, #FFF5F5 0%, #FEE2E2 100%);
+      border: 1.5px solid #FECACA;
+      box-shadow:
+        0 3.5px 0 #FCA5A5,
+        0 6px 12px rgba(220, 38, 38, 0.12),
+        inset 0 2px 0 #FFFFFF;
+    }
+    .btn-pillowy-danger:active:not(:disabled) {
+      box-shadow: 0 1px 0 #FCA5A5;
+    }
+
+    /* Pillowy Input */
+    .pillowy-input {
+      background: #F8FBFF;
+      border: 2px solid #D6E4F7;
+      border-radius: 16px;
+      color: #0F2140;
+      font-weight: 700;
+      box-shadow: inset 0 2px 4px rgba(15, 33, 64, 0.04);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .pillowy-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide-up { animation: fadeSlideUp 0.25s var(--ease-smooth) both; }
+
+    /* Clean Print Styles for Slide 13 Summary PDF */
+    @media print {
+      body { background: #FFFFFF !important; }
+      .scenic-bg, .no-print, #confettiCanvas { display: none !important; }
+      .pillowy-stage {
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: 1.5px solid #CBD5E1 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1.5px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Fixed Scenic Background: Warm Cream Sky + Clouds + Sparkles + Pastel Blue Rolling Hills -->
+  <div class="scenic-bg" aria-hidden="true">
+    <svg class="cloud-a absolute top-10 left-[3%] w-40 h-20 text-white opacity-90" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M40 80 H165 C182 80 192 68 190 54 C188 41 176 34 162 36 C156 18 138 8 118 12 C102 15 90 25 84 38 C70 32 52 38 46 52 C32 52 22 62 24 72 C25 77 32 80 40 80 Z"/>
+    </svg>
+    <svg class="cloud-b absolute top-16 right-[4%] w-48 h-24 text-white opacity-85" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M40 80 H165 C182 80 192 68 190 54 C188 41 176 34 162 36 C156 18 138 8 118 12 C102 15 90 25 84 38 C70 32 52 38 46 52 C32 52 22 62 24 72 C25 77 32 80 40 80 Z"/>
+    </svg>
+    <svg class="sparkle-twinkle absolute top-24 left-[22%] w-5 h-5 text-sunshine-500" style="animation-delay:0.2s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/>
+    </svg>
+    <svg class="sparkle-twinkle absolute top-[32%] right-[3%] w-5 h-5 text-sunshine-500" style="animation-delay:1.1s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/>
+    </svg>
+    <svg class="sparkle-twinkle absolute bottom-28 left-[5%] w-4 h-4 text-white" style="animation-delay:1.7s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/>
+    </svg>
+    <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-44" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,128 C260,64 520,178 820,115 C1100,58 1300,132 1440,104 L1440,220 L0,220 Z" fill="#C4DEFC" opacity="0.72"/>
+      <path d="M0,158 C320,108 640,204 980,142 C1210,100 1350,155 1440,138 L1440,220 L0,220 Z" fill="#A4C9FA" opacity="0.78"/>
+      <path d="M0,188 C380,148 740,218 1100,172 C1260,152 1370,185 1440,174 L1440,220 L0,220 Z" fill="#88B8F7" opacity="0.82"/>
+    </svg>
+  </div>
+
+  <canvas id="confettiCanvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
+  <div id="root" class="min-h-screen flex flex-col"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    /* =========================================================================
+       1. KONFIGURASI SUPABASE & KONSTANTA APLIKASI
+       ========================================================================= */
+    const SUPABASE_CONFIG = {
+      url: "https://xvjalvyrrxevyqpuwzck.supabase.co",
+      publishableKey: "sb_publishable_mYLjuq0suEwhHmv283V9dQ_szC-J4VQ",
+      tables: {
+        students: "deck_students",
+        submissions: "deck_submissions",
+        instruments: "deck_instruments",
+        materials: "deck_materials",
+        schoolsStaff: "deck_schools_staff",
+        logs: "deck_activity_logs"
+      }
+    };
+
+    const STORAGE_KEY = "karierkudeck_state_v4";
+    const DEFAULT_VIDEO_URL = "https://www.youtube.com/embed/-Z2gIXkOd2s";
+    const DEFAULT_PDF_QR_URL = "https://qr1.me-qr.com/mobile/pdf/5d7ec870-4548-4332-8b7e-e7cedafd6711";
+    const DEFAULT_BK_WA = "+62 877-2487-4040";
+    const ADMIN_ACCOUNT = { username: "adminKarierKu", password: "KarierKu Dec123", name: "Administrator Sistem" };
+
+    const SLIDE_TITLES = [
+      "Sampul & Menu Utama",
+      "Petunjuk Penggunaan",
+      "Tujuan Layanan",
+      "Pembuka Reflektif",
+      "Kenali Diri",
+      "Eksplorasi RIASEC",
+      "Pendidikan Lanjutan",
+      "Dunia Kerja",
+      "Bandingkan Alternatif",
+      "Dukungan & Hambatan",
+      "Kuis Pemahaman",
+      "Rencana Tindak Lanjut",
+      "Ringkasan & Konsultasi",
+      "Referensi"
+    ];
+
+    const AERO_TIPS = [
+      "Yuk mulai petualangan karier 14 slide interaktif bersama AERO!",
+      "Minat karier bisa terus berkembang seiring pengalamanmu di SMA.",
+      "Gunakan tombol panah ← dan → di keyboard layaknya PowerPoint asli!",
+      "Jangan ragu membandingkan beberapa pilihan studi sebelum memutuskan.",
+      "Butuh teman diskusi? Kamu bisa konsultasi langsung dengan Ibu Zuraida Mikyal!"
+    ];
+
+    const SELF_ACTIVITIES = [
+      "Eksperimen / Riset", "Desain & Visual", "Membantu Teman",
+      "Berorganisasi", "Mengolah Data", "Praktik & Alat",
+      "Menulis / Konten", "Public Speaking", "Koding / Teknologi", "Kewirausahaan"
+    ];
+
+    const SELF_STRENGTHS = [
+      "Teliti & Teratur", "Komunikasi Baik", "Pemecahan Masalah",
+      "Kreatif & Inovatif", "Kerja Sama Tim", "Empati Tinggi",
+      "Berani Memimpin", "Cepat Belajar Mandiri"
+    ];
+
+    const SELF_VALUES = [
+      "Bermanfaat bagi Orang Lain", "Stabilitas Finansial", "Kebebasan Berkarya",
+      "Peluang Berkembang", "Keseimbangan Hidup", "Dekat Keluarga"
+    ];
+
+    const RIASEC_ITEMS = [
+      {
+        code: "R",
+        name: "Realistic",
+        short: "Praktis, alat, benda & lapangan",
+        desc: "Menyukai kegiatan langsung dengan alat, mesin, alam, atau aktivitas teknis yang menghasilkan produk nyata.",
+        prompt: "Apakah saya menikmati kegiatan membuat, memperbaiki, atau bekerja secara langsung?",
+        examples: "Teknik, Arsitektur Lapangan, Pertanian Modern, Teknisi, Otomotif"
+      },
+      {
+        code: "I",
+        name: "Investigative",
+        short: "Menyelidiki, analisis & riset",
+        desc: "Tertarik mencari sebab-akibat, membaca data, meneliti fenomena, dan memecahkan persoalan kompleks.",
+        prompt: "Apakah saya senang mencari sebab, membaca data, atau melakukan eksperimen?",
+        examples: "Sains Data, Kedokteran, Farmasi, Informatika, Peneliti, Psikologi Riset"
+      },
+      {
+        code: "A",
+        name: "Artistic",
+        short: "Kreativitas, ekspresi & desain",
+        desc: "Menyukai kegiatan terbuka yang mengandalkan imajinasi, estetika, bahasa, seni, maupun perancangan karya.",
+        prompt: "Apakah saya tertarik membuat karya, menulis, merancang, atau tampil?",
+        examples: "DKV, UI/UX Designer, Arsitektur, Penulis, Musik, Film & Media Kreatif"
+      },
+      {
+        code: "S",
+        name: "Social",
+        short: "Membantu, mengajar & mendampingi",
+        desc: "Tertarik berinteraksi hangat untuk membimbing, mengajar, merawat, atau memberdayakan orang lain.",
+        prompt: "Apakah saya menikmati kegiatan mendengarkan, mengajar, atau membantu?",
+        examples: "Guru BK, Pendidik, Perawat, Psikolog, Pekerja Sosial, HRD"
+      },
+      {
+        code: "E",
+        name: "Enterprising",
+        short: "Memimpin, inisiatif & usaha",
+        desc: "Tertarik menggerakkan tim, memengaruhi gagasan, bernegosiasi, dan membangun proyek atau usaha.",
+        prompt: "Apakah saya senang mengatur kegiatan, menyampaikan ide, atau bernegosiasi?",
+        examples: "Manajemen Bisnis, Kewirausahaan, Hukum, Marketing, Public Relations"
+      },
+      {
+        code: "C",
+        name: "Conventional",
+        short: "Keteraturan, data & prosedur",
+        desc: "Nyaman mengelola informasi, merapikan jadwal, menghitung dengan teliti, dan bekerja secara sistematis.",
+        prompt: "Apakah saya nyaman menyusun data, mengatur jadwal, atau mengikuti langkah sistematis?",
+        examples: "Akuntansi, Administrasi Publik, Perbankan, Auditor, Analis Operasional"
+      }
+    ];
+
+    const EDUCATION_PATHS = [
+      {
+        id: "ptn",
+        title: "PTN & Jalur SNPMB",
+        badge: "Akademik Negeri",
+        desc: "Perguruan Tinggi Negeri melalui jalur SNBP (prestasi), SNBT (UTBK), dan Seleksi Mandiri.",
+        links: [
+          { label: "Portal Resmi SNPMB", url: "https://snpmb.bppp.kemdikbud.go.id/" },
+          { label: "Informasi KIP Kuliah", url: "https://kip-kuliah.kemdikbud.go.id/" }
+        ]
+      },
+      {
+        id: "pts",
+        title: "PTS Terakreditasi",
+        badge: "Swasta & Beasiswa",
+        desc: "Perguruan Tinggi Swasta dengan beragam prodi spesifik dan jalur beasiswa rapor/prestasi.",
+        links: [
+          { label: "Cek Akreditasi BAN-PT", url: "https://www.banpt.or.id/" },
+          { label: "PDDikti Kemdikbud", url: "https://pddikti.kemdikbud.go.id/" }
+        ]
+      },
+      {
+        id: "vokasi",
+        title: "Vokasi & Politeknik",
+        badge: "D3 / D4 Praktik",
+        desc: "Pendidikan tinggi berfokus pada keterampilan praktik industri (70% praktik, 30% teori).",
+        links: [
+          { label: "Direktorat Vokasi", url: "https://vokasi.kemdikbud.go.id/" }
+        ]
+      },
+      {
+        id: "kedinasan",
+        title: "Kedinasan & Kursus",
+        badge: "Ikatan Dinas / Sertifikasi",
+        desc: "Sekolah kedinasan (STAN, STIS, IPDN, dll.) atau pelatihan kerja/sertifikasi kompetensi.",
+        links: [
+          { label: "Portal DIKDIN BKN", url: "https://dikdin.bkn.go.id/" },
+          { label: "SIAPkerja Kemnaker", url: "https://siapkerja.kemnaker.go.id/" }
+        ]
+      }
+    ];
+
+    const CAREER_CLUSTERS = [
+      { id: "tech", title: "Teknologi & Data", riasec: "I · R", skills: "Logika, pemrograman, analisis data, problem solving", roles: "Software Engineer, Data Analyst, UI/UX Designer" },
+      { id: "health", title: "Kesehatan & Layanan", riasec: "S · I", skills: "Empati, ketelitian klinis, komunikasi pasien, sains hayati", roles: "Dokter, Perawat, Apoteker, Ahli Gizi, Psikolog" },
+      { id: "edu", title: "Pendidikan & BK", riasec: "S · A", skills: "Mendengarkan aktif, pedagogi, public speaking, pendampingan", roles: "Guru BK, Pengajar, Konselor, Desainer Pembelajaran" },
+      { id: "creative", title: "Industri Kreatif & Media", riasec: "A · E", skills: "Visual storytelling, desain, menulis, manajemen konten", roles: "Desainer Grafis, Content Strategist, Arsitek, Jurnalis" },
+      { id: "biz", title: "Bisnis, Keuangan & Hukum", riasec: "E · C", skills: "Negosiasi, literasi keuangan, kepemimpinan, analisis regulasi", roles: "Akuntan, Wirausaha, Analis Bisnis, Praktisi Hukum" },
+      { id: "eng", title: "Rekayasa & Lapangan", riasec: "R · I", skills: "Perancangan teknis, K3, matematika terapan, kerja proyek", roles: "Teknik Sipil, Teknik Industri, Agronom, Teknisi Energi" }
+    ];
+
+    const SCCT_SUPPORTS = [
+      "Guru BK di Sekolah", "Orang Tua / Wali", "Kakak Tingkat / Alumni",
+      "Guru Mata Pelajaran", "Teman Sebaya Positif", "Informasi Beasiswa (KIP / Pemda)"
+    ];
+
+    const SCCT_OBSTACLES = [
+      "Biaya Pendidikan", "Bingung Memilih Jurusan", "Kurang Informasi Sumber Resmi",
+      "Jarak / Lokasi Kampus", "Kurang Percaya Diri", "Perbedaan Harapan Keluarga"
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: "q1",
+        q: "Menurut teori perkembangan karier Super, masa SMA merupakan tahap penting untuk...",
+        options: [
+          "Langsung menetapkan satu profesi permanen tanpa boleh berubah",
+          "Mengeksplorasi diri, mengumpulkan informasi, dan menimbang beberapa alternatif",
+          "Mengikuti pilihan jurusan mayoritas teman sekelas",
+          "Menunggu lulus kuliah baru mulai mengenal minat"
+        ],
+        answer: 1,
+        feedback: "Tepat! Teori Super memandang masa remaja sebagai tahap eksplorasi yang fleksibel dan terus berkembang seiring pengalaman."
+      },
+      {
+        id: "q2",
+        q: "Bagaimana seharusnya hasil refleksi enam orientasi RIASEC (Holland) digunakan dalam layanan BK?",
+        options: [
+          "Sebagai label mutlak yang menentukan masa depan siswa",
+          "Sebagai alat diagnosis psikologis final",
+          "Sebagai bahan eksplorasi awal untuk didiskusikan bersama Guru BK",
+          "Untuk membatasi siswa hanya pada satu jurusan saja"
+        ],
+        answer: 2,
+        feedback: "Benar! Refleksi RIASEC pada media ini bersifat eksplorasi awal, bukan tes diagnosis atau label mutlak."
+      },
+      {
+        id: "q3",
+        q: "Manakah sumber informasi yang paling tepercaya untuk memeriksa akreditasi dan jalur masuk PTN?",
+        options: [
+          "Portal resmi SNPMB, PDDikti, dan BAN-PT",
+          "Rumor media sosial tanpa rujukan resmi",
+          "Tebakan pribadi berdasarkan nama kampus",
+          "Iklan pesan berantai yang tidak jelas sumbernya"
+        ],
+        answer: 0,
+        feedback: "Betul! Memverifikasi informasi melalui portal resmi seperti SNPMB, PDDikti, dan BAN-PT menjaga ketepatan keputusan."
+      },
+      {
+        id: "q4",
+        q: "Dalam Social Cognitive Career Theory (SCCT), apa yang perlu dipertimbangkan selain minat pribadi?",
+        options: [
+          "Hanya nilai ujian terakhir",
+          "Keyakinan diri (self-efficacy), harapan hasil, dukungan, serta hambatan realistis",
+          "Sekadar tren pekerjaan yang sedang viral minggu ini",
+          "Menyalahkan diri sendiri jika menghadapi kendala ekonomi"
+        ],
+        answer: 1,
+        feedback: "Tepat sekali! SCCT membantu kita mengenali dukungan, peluang beasiswa, dan strategi menghadapi hambatan secara realistis."
+      },
+      {
+        id: "q5",
+        q: "Jika setelah menggunakan media ini kamu masih bingung menentukan pilihan, langkah terbaik adalah...",
+        options: [
+          "Menutup rencana karier dan tidak memikirkannya lagi",
+          "Memilih secara acak tanpa pertimbangan",
+          "Membawa ringkasan refleksi ini untuk berkonsultasi bersama Guru BK",
+          "Menyalin persis rencana milik teman"
+        ],
+        answer: 2,
+        feedback: "Benar! Media ini adalah alat bantu eksplorasi; diskusi bersama Guru BK akan membantumu menafsirkan pilihan sesuai kondisimu."
+      }
+    ];
+
+    const INSTRUMENT_QUESTIONS = {
+      kebutuhan: [
+        "Saya mengetahui sumber resmi untuk mencari informasi pendidikan lanjutan setelah SMA.",
+        "Saya membutuhkan informasi yang terstruktur mengenai pilihan studi dan dunia kerja.",
+        "Saya merasa terbantu jika materi informasi karier dilengkapi menu interaktif yang dapat dipilih.",
+        "Saya membutuhkan panduan refleksi minat dan kekuatan diri sebelum memilih jurusan."
+      ],
+      respons: [
+        "Instruksi dan alur navigasi pada KarierKu Deck mudah dipahami.",
+        "Menu utama, tombol kembali, dan tombol lanjut berfungsi konsisten dan nyaman digunakan.",
+        "Tampilan warna, ukuran huruf, dan visual nyaman dibaca baik di layar maupun proyektor.",
+        "Aktivitas refleksi (Kenali Diri, RIASEC, Bandingkan, SCCT) relevan untuk perencanaan karier saya.",
+        "Kuis pemahaman dan umpan balik membantu saya memahami informasi karier tanpa merasa dihakimi."
+      ],
+      ujifungsi: [
+        { id: "f1", label: "Tombol Mulai & Menu Utama mengarah ke slide yang benar" },
+        { id: "f2", label: "Tombol Kembali, Lanjut, dan navigasi keyboard (←/→) berfungsi di 14 slide" },
+        { id: "f3", label: "Video YouTube pembuka & QR Code PDF Materi tampil dan dapat diakses" },
+        { id: "f4", label: "Kuis formatif menampilkan umpan balik mendidik pada setiap pilihan jawaban" },
+        { id: "f5", label: "Keterbacaan huruf & kontras warna memadai di laptop/proyektor" },
+        { id: "f6", label: "Etika non-diagnosis, Cetak PDF Pendamping, dan tombol WhatsApp Guru BK berfungsi" }
+      ]
+    };
+
+    const REFERENCES_LIST = [
+      "Branch, R. M. (2009). Instructional design: The ADDIE approach. Springer.",
+      "Gati, I., Krausz, M., & Osipow, S. H. (1996). A taxonomy of difficulties in career decision making. Journal of Counseling Psychology, 43(4), 510–526.",
+      "Hartono. (2016). Bimbingan karier. Kencana.",
+      "Holland, J. L. (1997). Making vocational choices: A theory of vocational personalities and work environments (3rd ed.). PAR.",
+      "Lent, R. W., Brown, S. D., & Hackett, G. (1994). Toward a unifying social cognitive theory of career and academic interest, choice, and performance. Journal of Vocational Behavior, 45(1), 79–122.",
+      "Mayer, R. E. (2021). Multimedia learning (3rd ed.). Cambridge University Press.",
+      "Prayitno, & Amti, E. (2004). Dasar-dasar bimbingan dan konseling. Rineka Cipta.",
+      "Super, D. E. (1990). A life-span, life-space approach to career development. Jossey-Bass.",
+      "Winkel, W. S., & Hastuti, S. (2006). Bimbingan dan konseling di institusi pendidikan. Media Abadi."
+    ];
+
+    /* =========================================================================
+       2. FUNGSI HELPER (URL, COPY CLIPBOARD, CSV, CONFETTI, SEED DATA)
+       ========================================================================= */
+    function toYoutubeEmbed(url) {
+      if (!url) return DEFAULT_VIDEO_URL;
+      const trimmed = url.trim();
+      if (trimmed.includes("youtube.com/embed/")) return trimmed;
+      const match = trimmed.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : DEFAULT_VIDEO_URL;
+    }
+
+    function sanitizeWaNumber(phone) {
+      const digits = String(phone || DEFAULT_BK_WA).replace(/[^0-9]/g, "");
+      if (digits.startsWith("0")) return "62" + digits.slice(1);
+      return digits || "6287724874040";
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "Baru saja";
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      } catch (_) {
+        return "Baru saja";
+      }
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const escapeCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+      const csvLines = [headers.map(escapeCell).join(","), ...rows.map(r => r.map(escapeCell).join(","))];
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      canvas.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext("2d");
+      const colors = ["#2563EB", "#F59E0B", "#60A5FA", "#FCD34D", "#0F2140"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 7 + Math.random() * 6,
+        h: 5 + Math.random() * 5,
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(draw);
+        else canvas.classList.add("hidden");
+      }
+      requestAnimationFrame(draw);
+    }
+
+    function createEmptyDraft() {
+      return {
+        videoNote: "",
+        activities: [],
+        strengths: [],
+        values: [],
+        selfNote: "",
+        riasec: { R: 2, I: 2, A: 2, S: 2, E: 2, C: 2 },
+        riasecReason: "",
+        savedCareers: [],
+        alternatives: [
+          { option: "", minat: "Tinggi", biaya: "Terjangkau", lokasi: "Dalam Provinsi", nilai: "" },
+          { option: "", minat: "Sedang", biaya: "Perlu Beasiswa", lokasi: "Luar Kota", nilai: "" }
+        ],
+        supports: [],
+        obstacles: [],
+        scctStrategy: "",
+        quizAnswers: {},
+        actionStep: "",
+        actionInfo: "",
+        actionPerson: "",
+        commitChecks: [false, false, false]
+      };
+    }
+
+    function createSeedDb() {
+      return {
+        schools: [
+          { id: "sch-1", name: "SMA Negeri 1 Bandar Lampung", city: "Bandar Lampung" },
+          { id: "sch-2", name: "MAN 1 Bandar Lampung", city: "Bandar Lampung" }
+        ],
+        bkAccounts: [
+          {
+            id: "bk-1",
+            name: "Zuraida Mikyal",
+            username: "BKKarierku",
+            password: "Karierku2026",
+            school: "SMA Negeri 1 Bandar Lampung",
+            status: "Aktif"
+          }
+        ],
+        students: [
+          {
+            id: "st_202601",
+            nis: "202601",
+            name: "Nadia Putri (Contoh)",
+            kelas: "XI",
+            school: "SMA Negeri 1 Bandar Lampung",
+            password: "siswa123",
+            created_at: new Date().toISOString()
+          }
+        ],
+        submissions: [
+          {
+            nis: "202601",
+            studentName: "Nadia Putri (Contoh)",
+            kelas: "XI",
+            school: "SMA Negeri 1 Bandar Lampung",
+            currentSlide: 12,
+            xp: 185,
+            updated_at: new Date().toISOString(),
+            draft: {
+              ...createEmptyDraft(),
+              videoNote: "Saya sadar merencanakan tujuan hidup perlu dimulai dari membangun keahlian sedikit demi sedikit.",
+              activities: ["Membantu Teman", "Desain & Visual"],
+              strengths: ["Komunikasi Baik", "Empati Tinggi"],
+              values: ["Bermanfaat bagi Orang Lain"],
+              riasec: { R: 2, I: 3, A: 4, S: 4, E: 3, C: 2 },
+              riasecReason: "Saya senang mendampingi teman sekaligus merancang poster edukasi.",
+              savedCareers: ["Pendidikan & BK", "Industri Kreatif & Media"],
+              supports: ["Guru BK di Sekolah", "Orang Tua / Wali"],
+              obstacles: ["Bingung Memilih Jurusan"],
+              scctStrategy: "Berdiskusi dengan Guru BK dan membandingkan kurikulum prodi BK serta DKV.",
+              quizAnswers: { q1: 1, q2: 2, q3: 0, q4: 1, q5: 2 },
+              actionStep: "Mencari informasi jalur SNBP prodi Bimbingan dan Konseling serta DKV minggu ini.",
+              actionInfo: "Daya tampung SNPMB dan syarat beasiswa KIP Kuliah",
+              actionPerson: "Ibu Zuraida Mikyal (Guru BK)"
+            }
+          }
+        ],
+        materials: {
+          videoUrl: DEFAULT_VIDEO_URL,
+          videoTitle: "Mengetahui Tujuan Hidup dan Merencanakan Masa Depan - Satu Persen",
+          pdfQrUrl: DEFAULT_PDF_QR_URL,
+          bkName: "Zuraida Mikyal",
+          bkWa: DEFAULT_BK_WA
+        },
+        instruments: {
+          kebutuhan: [
+            {
+              id: "keb-seed-1",
+              respondent: "Siswa Contoh XI-1",
+              scores: [3, 4, 4, 4],
+              openNote: "Ingin tahu lebih detail perbedaan PTN, Vokasi, dan peluang beasiswa.",
+              created_at: new Date().toISOString()
+            }
+          ],
+          respons: [
+            {
+              id: "res-seed-1",
+              respondent: "Siswa Contoh XI-2",
+              scores: [4, 4, 4, 3, 4],
+              openNote: "Tampilan slide sangat hidup, tombol navigasinya jelas, dan tidak membosankan.",
+              created_at: new Date().toISOString()
+            }
+          ],
+          ujifungsi: [
+            {
+              id: "uji-seed-1",
+              reviewer: "Uji Mandiri Pengembang",
+              items: { f1: "Berfungsi", f2: "Berfungsi", f3: "Berfungsi", f4: "Berfungsi", f5: "Berfungsi", f6: "Berfungsi" },
+              notes: "Seluruh 14 slide, QR PDF Materi, video Satu Persen, dan tombol WhatsApp telah diuji.",
+              created_at: new Date().toISOString()
+            }
+          ]
+        },
+        logs: [
+          { id: "log-1", action: "Inisialisasi Sistem", detail: "KarierKu Deck siap digunakan.", actor: "Sistem", time: "Baru saja" }
+        ]
+      };
+    }
+
+    function loadLocalDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createSeedDb();
+        const parsed = JSON.parse(raw);
+        const seed = createSeedDb();
+        return {
+          ...seed,
+          ...parsed,
+          materials: { ...seed.materials, ...(parsed.materials || {}) },
+          instruments: { ...seed.instruments, ...(parsed.instruments || {}) }
+        };
+      } catch (_) {
+        return createSeedDb();
+      }
+    }
+
+    /* =========================================================================
+       3. KOMPONEN VISUAL: LOGO, MASKOT AERO, 12 IKON STIKER OUTLINED, RADAR SVG
+       ========================================================================= */
+    function BrandLogo() {
+      return (
+        <div className="inline-flex items-center gap-2 select-none">
+          <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none">
+            <span className="logo-sticker-blue">KarierKu</span>{" "}
+            <span className="logo-sticker-amber">Deck</span>
+          </span>
+          <svg className="w-7 h-7 sticker-svg" viewBox="0 0 48 48" fill="none">
+            <path d="M42 7L6 22L20 27L42 7Z" fill="#60A5FA" stroke="#0F2140" strokeWidth="2.8" strokeLinejoin="round"/>
+            <path d="M42 7L20 27L26 40L42 7Z" fill="#2563EB" stroke="#0F2140" strokeWidth="2.8" strokeLinejoin="round"/>
+            <path d="M20 27L18 37L24 31" fill="#F59E0B" stroke="#0F2140" strokeWidth="2.6" strokeLinejoin="round"/>
+          </svg>
+        </div>
+      );
+    }
+
+    function AeroMascot({ className = "w-24 h-24", needleDeg = 28, jumping = false, onClick }) {
+      return (
+        <button
+          type="button"
+          onClick={onClick}
+          title="Klik AERO untuk tips karier!"
+          className={`relative shrink-0 cursor-pointer focus:outline-none ${jumping ? "aero-jump" : "aero-float"}`}
+        >
+          <svg className={`${className} sticker-svg`} viewBox="0 0 140 140" fill="none">
+            {/* Sparkles */}
+            <path d="M20 34L23 26L26 34L34 37L26 40L23 48L20 40L12 37Z" fill="#F59E0B"/>
+            <path d="M116 90L118.5 83L121 90L128 92.5L121 95L118.5 102L116 95L109 92.5Z" fill="#F59E0B"/>
+            {/* Cute Arms */}
+            <path d="M36 74C25 72 20 64 21 58" stroke="#0F2140" strokeWidth="4" strokeLinecap="round"/>
+            <path d="M106 68C117 64 122 55 120 49" stroke="#0F2140" strokeWidth="4" strokeLinecap="round"/>
+            {/* Paper Plane Body */}
+            <path d="M116 24L20 62L57 80L116 24Z" fill="#60A5FA" stroke="#0F2140" strokeWidth="4.2" strokeLinejoin="round"/>
+            <path d="M116 24L57 80L78 118L116 24Z" fill="#2563EB" stroke="#0F2140" strokeWidth="4.2" strokeLinejoin="round"/>
+            <path d="M57 80L48 112L71 95L57 80Z" fill="#F59E0B" stroke="#0F2140" strokeWidth="4" strokeLinejoin="round"/>
+            {/* Smiling Face on Lower Wing */}
+            <circle cx="77" cy="87" r="2.6" fill="#0F2140"/>
+            <circle cx="91" cy="83" r="2.6" fill="#0F2140"/>
+            <path d="M79 92C82 96 89 95 91 90" stroke="#0F2140" strokeWidth="3.2" strokeLinecap="round"/>
+            <circle cx="73" cy="91" r="2.4" fill="#FCD34D" opacity="0.85"/>
+            <circle cx="95" cy="87" r="2.4" fill="#FCD34D" opacity="0.85"/>
+            {/* Golden Compass Emblem */}
+            <circle cx="72" cy="56" r="21" fill="#F59E0B" stroke="#0F2140" strokeWidth="4"/>
+            <circle cx="72" cy="56" r="14.5" fill="#FFFDF5" stroke="#0F2140" strokeWidth="2.8"/>
+            <g transform={`rotate(${needleDeg} 72 56)`}>
+              <polygon points="72,44 76.5,56 72,58.5 67.5,56" fill="#2563EB" stroke="#0F2140" strokeWidth="1.8" strokeLinejoin="round"/>
+              <polygon points="72,68 76.5,56 72,53.5 67.5,56" fill="#F59E0B" stroke="#0F2140" strokeWidth="1.8" strokeLinejoin="round"/>
+            </g>
+            <circle cx="72" cy="56" r="2.6" fill="#0F2140"/>
+          </svg>
+        </button>
+      );
+    }
+
+    function ModuleIcon({ type, className = "w-10 h-10" }) {
+      const map = {
+        kenali: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <circle cx="26" cy="22" r="10" fill="#F59E0B" stroke="#0F2140" strokeWidth="3.2"/>
+            <path d="M10 49C10 39 17 34 26 34C35 34 42 39 42 49" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinecap="round"/>
+            <circle cx="44" cy="36" r="9" fill="#DBEAFE" stroke="#0F2140" strokeWidth="3.2"/>
+            <path d="M50 43L56 50" stroke="#0F2140" strokeWidth="4" strokeLinecap="round"/>
+          </svg>
+        ),
+        riasec: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="#DBEAFE" stroke="#0F2140" strokeWidth="3.2" strokeLinejoin="round"/>
+            <polygon points="32,16 46,24 44,41 32,48 18,40 20,24" fill="#F59E0B" stroke="#0F2140" strokeWidth="2.8" strokeLinejoin="round"/>
+            <circle cx="32" cy="32" r="5" fill="#2563EB" stroke="#0F2140" strokeWidth="2.5"/>
+          </svg>
+        ),
+        pendidikan: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <polygon points="32,13 56,25 32,37 8,25" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinejoin="round"/>
+            <path d="M18 31V44C18 48 25 51 32 51C39 51 46 48 46 44V31" fill="#60A5FA" stroke="#0F2140" strokeWidth="3.2" strokeLinejoin="round"/>
+            <path d="M52 27V43" stroke="#0F2140" strokeWidth="3.2" strokeLinecap="round"/>
+            <circle cx="52" cy="45" r="4" fill="#F59E0B" stroke="#0F2140" strokeWidth="2.8"/>
+          </svg>
+        ),
+        kerja: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <path d="M23 20V15C23 12.8 24.8 11 27 11H37C39.2 11 41 12.8 41 15V20" stroke="#0F2140" strokeWidth="3.4"/>
+            <rect x="9" y="20" width="46" height="33" rx="8" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2"/>
+            <path d="M9 32H55" stroke="#0F2140" strokeWidth="3"/>
+            <rect x="27" y="28" width="10" height="8" rx="2.5" fill="#F59E0B" stroke="#0F2140" strokeWidth="2.8"/>
+          </svg>
+        ),
+        dukungan: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <circle cx="22" cy="22" r="7.5" fill="#60A5FA" stroke="#0F2140" strokeWidth="3"/>
+            <circle cx="42" cy="22" r="7.5" fill="#F59E0B" stroke="#0F2140" strokeWidth="3"/>
+            <path d="M10 46C10 38 15 34 22 34C27 34 30 36 32 39C34 36 37 34 42 34C49 34 54 38 54 46" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinecap="round"/>
+            <circle cx="32" cy="46" r="7.5" fill="#FCD34D" stroke="#0F2140" strokeWidth="3"/>
+            <path d="M29 46L31.3 48.3L35.5 43.8" stroke="#0F2140" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        ),
+        kuis: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <rect x="13" y="12" width="34" height="42" rx="7" fill="#FFFFFF" stroke="#0F2140" strokeWidth="3.2"/>
+            <rect x="22" y="8" width="16" height="8" rx="3" fill="#2563EB" stroke="#0F2140" strokeWidth="2.8"/>
+            <path d="M20 26H38M20 35H32M20 44H29" stroke="#0F2140" strokeWidth="3" strokeLinecap="round"/>
+            <circle cx="45" cy="43" r="10" fill="#F59E0B" stroke="#0F2140" strokeWidth="3"/>
+            <path d="M41 43L44 46L49.5 40" stroke="#0F2140" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        )
+      };
+      return map[type] || map.kenali;
+    }
+
+    function RiasecIcon({ code, className = "w-9 h-9" }) {
+      const icons = {
+        R: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <circle cx="24" cy="24" r="11" fill="#F59E0B" stroke="#0F2140" strokeWidth="3.2"/>
+            <circle cx="24" cy="24" r="4.5" fill="#FFFFFF" stroke="#0F2140" strokeWidth="2.6"/>
+            <path d="M36 32L51 47C53 49 53 52 51 54C49 56 46 56 44 54L29 39" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinejoin="round"/>
+          </svg>
+        ),
+        I: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <circle cx="28" cy="28" r="15" fill="#DBEAFE" stroke="#0F2140" strokeWidth="3.4"/>
+            <path d="M39 39L53 53" stroke="#F59E0B" strokeWidth="6.5" strokeLinecap="round"/>
+            <path d="M39 39L53 53" stroke="#0F2140" strokeWidth="3" strokeLinecap="round"/>
+            <circle cx="28" cy="28" r="6" fill="#2563EB" stroke="#0F2140" strokeWidth="2.6"/>
+          </svg>
+        ),
+        A: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C19 10 10 19 10 31C10 43 19 52 31 52C35 52 37 49 36 46C35 43 38 40 41 40H46C51 40 54 36 54 31C54 19 44 10 32 10Z" fill="#F59E0B" stroke="#0F2140" strokeWidth="3.2"/>
+            <circle cx="22" cy="25" r="3.5" fill="#2563EB" stroke="#0F2140" strokeWidth="2"/>
+            <circle cx="33" cy="21" r="3.5" fill="#FFFFFF" stroke="#0F2140" strokeWidth="2"/>
+            <circle cx="43" cy="27" r="3.5" fill="#60A5FA" stroke="#0F2140" strokeWidth="2"/>
+          </svg>
+        ),
+        S: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="22" r="9" fill="#F59E0B" stroke="#0F2140" strokeWidth="3.2"/>
+            <path d="M14 50C14 39 22 34 32 34C42 34 50 39 50 50" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinecap="round"/>
+            <path d="M27 42L32 46L37 42" stroke="#FCD34D" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        ),
+        E: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <path d="M14 28L46 16V46L14 35V28Z" fill="#2563EB" stroke="#0F2140" strokeWidth="3.2" strokeLinejoin="round"/>
+            <path d="M18 36L22 50H30L26 38" fill="#F59E0B" stroke="#0F2140" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M51 24L56 21M52 31H58M51 38L56 41" stroke="#0F2140" strokeWidth="3" strokeLinecap="round"/>
+          </svg>
+        ),
+        C: (
+          <svg className={`${className} sticker-svg`} viewBox="0 0 64 64" fill="none">
+            <rect x="14" y="10" width="36" height="44" rx="7" fill="#FFFFFF" stroke="#0F2140" strokeWidth="3.2"/>
+            <rect x="21" y="18" width="22" height="7" rx="3" fill="#2563EB" stroke="#0F2140" strokeWidth="2.4"/>
+            <path d="M21 33H43M21 42H37" stroke="#0F2140" strokeWidth="3" strokeLinecap="round"/>
+            <circle cx="43" cy="42" r="4" fill="#F59E0B" stroke="#0F2140" strokeWidth="2.4"/>
+          </svg>
+        )
+      };
+      return icons[code] || icons.R;
+    }
+
+    function RiasecRadarSvg({ scores = { R: 2, I: 2, A: 2, S: 2, E: 2, C: 2 }, size = 210 }) {
+      const keys = ["R", "I", "A", "S", "E", "C"];
+      const cx = 110;
+      const cy = 110;
+      const maxR = 76;
+
+      const pt = (idx, val) => {
+        const angle = (-90 + idx * 60) * (Math.PI / 180);
+        const r = (val / 4) * maxR;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      };
+
+      const ringPoly = (level) => keys.map((_, i) => pt(i, level).join(",")).join(" ");
+      const valPoly = keys.map((k, i) => pt(i, Number(scores?.[k] || 1)).join(",")).join(" ");
+
+      return (
+        <svg width={size} height={size} viewBox="0 0 220 220" className="mx-auto select-none">
+          {[1, 2, 3, 4].map(lv => (
+            <polygon key={lv} points={ringPoly(lv)} fill={lv === 4 ? "#F8FBFF" : "none"} stroke="#CBD5E1" strokeWidth="1.4" />
+          ))}
+          {keys.map((k, i) => {
+            const [x, y] = pt(i, 4);
+            const [lx, ly] = pt(i, 4.95);
+            return (
+              <g key={k}>
+                <line x1={cx} y1={cy} x2={x} y2={y} stroke="#CBD5E1" strokeWidth="1.2" />
+                <text x={lx} y={ly + 4} textAnchor="middle" className="font-display font-bold fill-[#0F2140]" fontSize="13">
+                  {k}
+                </text>
+              </g>
+            );
+          })}
+          <polygon points={valPoly} fill="rgba(37, 99, 235, 0.28)" stroke="#2563EB" strokeWidth="3" strokeLinejoin="round" />
+          {keys.map((k, i) => {
+            const [x, y] = pt(i, Number(scores?.[k] || 1));
+            return <circle key={k} cx={x} cy={y} r="4.5" fill="#F59E0B" stroke="#0F2140" strokeWidth="2" />;
+          })}
+        </svg>
+      );
+    }
+
+    function EyeIcon({ visible }) {
+      return visible ? (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      ) : (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      );
+    }
+
+    function FooterStrip() {
+      return (
+        <footer className="w-full bg-navy-900 text-white py-2 px-4 text-center text-[11px] sm:text-xs font-bold tracking-wide no-print">
+          Zuraida Mikyal (2411080109) · UIN Raden Intan Lampung &nbsp;|&nbsp; Muhammad Syafiqul Falakh · Institut Teknologi Sumatera
+        </footer>
+      );
+    }
+
+    /* =========================================================================
+       4. ERROR BOUNDARY UNTUK KEAMANAN RUNTIME
+       ========================================================================= */
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, message: "" };
+      }
+      static getDerivedStateFromError(error) {
+        return { hasError: true, message: error?.message || "Terjadi kendala tak terduga." };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen flex items-center justify-center p-6">
+              <div className="pillowy-card max-w-md p-6 text-center space-y-3">
+                <h2 className="font-display text-2xl font-bold text-navy-900">Ups, Ada Kendala Tampilan</h2>
+                <p className="text-sm font-bold text-navy-500">{this.state.message}</p>
+                <button onClick={() => window.location.reload()} className="btn-pillowy btn-pillowy-blue px-5 py-2 text-sm">
+                  Muat Ulang Halaman
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    /* =========================================================================
+       5. KOMPONEN FORMULIR PUBLIK INSTRUMEN (BUKA / SALIN LINK FORM)
+       ========================================================================= */
+    function PublicInstrumentForm({ formType, done, onSubmit, onBackHome, sbConnected }) {
+      const [respondent, setRespondent] = useState("");
+      const [unit, setUnit] = useState("Kelas XI");
+      const [scores, setScores] = useState(() =>
+        Array((INSTRUMENT_QUESTIONS[formType] || []).length).fill(4)
+      );
+      const [checks, setChecks] = useState(() => {
+        const init = {};
+        INSTRUMENT_QUESTIONS.ujifungsi.forEach(item => { init[item.id] = "Berfungsi"; });
+        return init;
+      });
+      const [notes, setNotes] = useState("");
+
+      useEffect(() => {
+        if (formType !== "ujifungsi") {
+          setScores(Array((INSTRUMENT_QUESTIONS[formType] || []).length).fill(4));
+        }
+      }, [formType]);
+
+      const meta = {
+        kebutuhan: {
+          badge: "Instrumen 3.6.1 · Siswa SMA",
+          title: "Angket Kebutuhan Awal Informasi Karier",
+          sub: "Berikan penilaian jujur sesuai kondisimu (1 = Sangat Tidak Sesuai, 4 = Sangat Sesuai)."
+        },
+        respons: {
+          badge: "Instrumen 3.6.4 · Uji Coba Terbatas",
+          title: "Angket Respons Pengguna KarierKu Deck",
+          sub: "Bantu kami menyempurnakan media ini berdasarkan pengalamanmu mencoba 14 slide."
+        },
+        ujifungsi: {
+          badge: "Instrumen 3.6.3 · Dosen / Reviewer / Pengembang",
+          title: "Checklist Uji Fungsi Media",
+          sub: "Periksa setiap komponen inti dan tandai apakah sudah Berfungsi atau Perlu Revisi."
+        }
+      }[formType] || { badge: "Instrumen BK", title: "Formulir Evaluasi", sub: "" };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const nowIso = new Date().toISOString();
+        if (formType === "ujifungsi") {
+          onSubmit("ujifungsi", {
+            id: `uji-${Date.now()}`,
+            reviewer: respondent.trim() || "Reviewer Anonim",
+            unit: unit.trim() || "Penelaah",
+            items: checks,
+            notes: notes.trim(),
+            created_at: nowIso
+          });
+        } else {
+          onSubmit(formType, {
+            id: `${formType}-${Date.now()}`,
+            respondent: respondent.trim() || "Siswa Anonim",
+            unit: unit.trim() || "SMA",
+            scores,
+            openNote: notes.trim(),
+            created_at: nowIso
+          });
+        }
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col justify-between">
+          <div className="w-[92%] max-w-[960px] mx-auto mt-3 mb-2">
+            <header className="pillowy-nav h-[56px] px-5 flex items-center justify-between gap-3">
+              <BrandLogo />
+              <div className="flex items-center gap-2">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cobalt-50 border border-cobalt-100 text-xs font-extrabold text-navy-700">
+                  <span className={`w-2 h-2 rounded-full ${sbConnected ? "bg-cobalt-500" : "bg-sunshine-500"}`} />
+                  {sbConnected ? "Tersambung Supabase" : "Mode Lokal"}
+                </span>
+                <button onClick={onBackHome} className="btn-pillowy btn-pillowy-white px-4 py-1.5 text-xs">
+                  ← Beranda
+                </button>
+              </div>
+            </header>
+          </div>
+
+          <main className="w-[92%] max-w-[840px] mx-auto flex-1 py-4 flex items-center">
+            {done ? (
+              <div className="pillowy-stage w-full p-8 text-center space-y-4 fade-slide-up">
+                <div className="w-16 h-16 mx-auto rounded-full bg-sunshine-100 border-2 border-sunshine-500 flex items-center justify-center font-display text-3xl text-navy-900">
+                  ✓
+                </div>
+                <h1 className="font-display text-3xl font-bold text-navy-900">Terima Kasih! Tanggapan Tercatat</h1>
+                <p className="text-sm font-bold text-navy-500 max-w-md mx-auto">
+                  Data kamu otomatis masuk ke rekap <strong>Portal Guru BK (Zuraida Mikyal)</strong> untuk evaluasi dan penyempurnaan media KarierKu Deck.
+                </p>
+                <button onClick={onBackHome} className="btn-pillowy btn-pillowy-blue px-6 py-2.5 text-sm">
+                  Kembali ke KarierKu Deck
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="pillowy-stage w-full p-6 sm:p-7 space-y-5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                    {meta.badge}
+                  </span>
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1">{meta.title}</h1>
+                  <p className="text-xs sm:text-sm font-bold text-navy-500 mt-0.5">{meta.sub}</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-extrabold text-navy-700 mb-1">
+                      {formType === "ujifungsi" ? "Nama Reviewer / Penelaah" : "Inisial / Kode Responden (Opsional)"}
+                    </label>
+                    <input
+                      value={respondent}
+                      onChange={e => setRespondent(e.target.value)}
+                      placeholder={formType === "ujifungsi" ? "Contoh: Dosen Ahli Media" : "Contoh: Siswa XI-A (boleh dikosongkan)"}
+                      className="w-full px-3.5 py-2.5 text-sm pillowy-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-extrabold text-navy-700 mb-1">
+                      {formType === "ujifungsi" ? "Instansi / Peran" : "Kelas / Sekolah"}
+                    </label>
+                    <input
+                      value={unit}
+                      onChange={e => setUnit(e.target.value)}
+                      placeholder="Contoh: Kelas XI / SMA"
+                      className="w-full px-3.5 py-2.5 text-sm pillowy-input"
+                    />
+                  </div>
+                </div>
+
+                {formType === "ujifungsi" ? (
+                  <div className="space-y-2.5">
+                    {INSTRUMENT_QUESTIONS.ujifungsi.map((item, idx) => (
+                      <div key={item.id} className="pillowy-tile p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <span className="text-xs sm:text-sm font-extrabold text-navy-900">
+                          {idx + 1}. {item.label}
+                        </span>
+                        <div className="flex gap-1.5 shrink-0">
+                          {["Berfungsi", "Perlu Revisi"].map(status => (
+                            <button
+                              key={status}
+                              type="button"
+                              onClick={() => setChecks(prev => ({ ...prev, [item.id]: status }))}
+                              className={`px-3 py-1.5 rounded-full font-display text-xs font-bold border-2 cursor-pointer transition ${
+                                checks[item.id] === status
+                                  ? status === "Berfungsi"
+                                    ? "bg-cobalt-500 text-white border-cobalt-700"
+                                    : "bg-sunshine-400 text-navy-900 border-sunshine-600"
+                                  : "bg-white text-navy-500 border-cobalt-100"
+                              }`}
+                            >
+                              {status}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {(INSTRUMENT_QUESTIONS[formType] || []).map((q, idx) => (
+                      <div key={idx} className="pillowy-tile p-3.5 space-y-2">
+                        <p className="text-xs sm:text-sm font-extrabold text-navy-900">{idx + 1}. {q}</p>
+                        <div className="grid grid-cols-4 gap-2">
+                          {[
+                            { v: 1, l: "1 · Kurang" },
+                            { v: 2, l: "2 · Cukup" },
+                            { v: 3, l: "3 · Sesuai" },
+                            { v: 4, l: "4 · Sangat" }
+                          ].map(opt => (
+                            <button
+                              key={opt.v}
+                              type="button"
+                              onClick={() => setScores(prev => prev.map((s, i) => (i === idx ? opt.v : s)))}
+                              className={`py-1.5 px-2 rounded-xl font-display text-xs font-bold border-2 cursor-pointer transition ${
+                                scores[idx] === opt.v
+                                  ? "bg-cobalt-500 text-white border-cobalt-700"
+                                  : "bg-white text-navy-700 border-cobalt-100 hover:border-cobalt-300"
+                              }`}
+                            >
+                              {opt.l}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-extrabold text-navy-700 mb-1">
+                    {formType === "kebutuhan"
+                      ? "Bagian karier yang paling ingin saya pahami adalah..."
+                      : "Saran / Catatan Perbaikan (Terbuka)"}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={notes}
+                    onChange={e => setNotes(e.target.value)}
+                    placeholder="Tulis pendapat atau saran singkatmu di sini..."
+                    className="w-full px-3.5 py-2.5 text-sm pillowy-input"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2.5">
+                  <button type="button" onClick={onBackHome} className="btn-pillowy btn-pillowy-white px-5 py-2.5 text-sm">
+                    Batal
+                  </button>
+                  <button type="submit" className="btn-pillowy btn-pillowy-blue px-6 py-2.5 text-sm">
+                    Kirim Tanggapan →
+                  </button>
+                </div>
+              </form>
+            )}
+          </main>
+          <FooterStrip />
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       6. KOMPONEN PORTAL GURU BK (RINGKASAN, SISWA, INSTRUMEN, MATERI, EKSPOR)
+       ========================================================================= */
+    function BkPortalPanel({
+      db,
+      currentBk,
+      sbConnected,
+      onLogout,
+      onOpenDetail,
+      onOpenPublicForm,
+      onCopyFormLink,
+      onSaveMaterials,
+      onSyncNow,
+      addToast
+    }) {
+      const [bkTab, setBkTab] = useState("ringkasan");
+      const [instSubTab, setInstSubTab] = useState("respons");
+      const [searchQ, setSearchQ] = useState("");
+      const [matVideo, setMatVideo] = useState(db.materials.videoUrl);
+      const [matTitle, setMatTitle] = useState(db.materials.videoTitle);
+      const [matQr, setMatQr] = useState(db.materials.pdfQrUrl);
+      const [matBkName, setMatBkName] = useState(db.materials.bkName);
+      const [matBkWa, setMatBkWa] = useState(db.materials.bkWa);
+
+      useEffect(() => {
+        setMatVideo(db.materials.videoUrl);
+        setMatTitle(db.materials.videoTitle);
+        setMatQr(db.materials.pdfQrUrl);
+        setMatBkName(db.materials.bkName);
+        setMatBkWa(db.materials.bkWa);
+      }, [db.materials]);
+
+      const avgQuiz = useMemo(() => {
+        if (!db.submissions.length) return 0;
+        const sum = db.submissions.reduce((acc, sub) => {
+          const ans = sub.draft?.quizAnswers || {};
+          const correct = QUIZ_QUESTIONS.filter(q => ans[q.id] === q.answer).length;
+          return acc + Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+        }, 0);
+        return Math.round(sum / db.submissions.length);
+      }, [db.submissions]);
+
+      const riasecAvg = useMemo(() => {
+        const totals = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        const n = db.submissions.length || 1;
+        db.submissions.forEach(sub => {
+          const r = sub.draft?.riasec || {};
+          Object.keys(totals).forEach(k => { totals[k] += Number(r[k] || 0); });
+        });
+        Object.keys(totals).forEach(k => { totals[k] = Number((totals[k] / n).toFixed(1)); });
+        return totals;
+      }, [db.submissions]);
+
+      const calcInstrumentAvg = (list) => {
+        if (!list || !list.length) return 0;
+        const vals = list.flatMap(item => item.scores || []);
+        if (!vals.length) return 0;
+        return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+      };
+
+      const responsAvg = calcInstrumentAvg(db.instruments.respons);
+      const kebutuhanAvg = calcInstrumentAvg(db.instruments.kebutuhan);
+      const responsPct = Math.round((responsAvg / 4) * 100);
+
+      const latestUji = db.instruments.ujifungsi[0];
+      const ujiPassCount = latestUji
+        ? Object.values(latestUji.items || {}).filter(v => v === "Berfungsi").length
+        : 0;
+
+      const filteredSubs = db.submissions.filter(s =>
+        `${s.studentName} ${s.nis} ${s.kelas} ${s.school}`.toLowerCase().includes(searchQ.toLowerCase())
+      );
+
+      const exportStudentsCsv = () => {
+        const headers = ["NIS", "Nama Siswa", "Kelas", "Sekolah", "Slide Terakhir", "XP", "R", "I", "A", "S", "E", "C", "Langkah Konkret"];
+        const rows = db.submissions.map(s => [
+          s.nis,
+          s.studentName,
+          s.kelas,
+          s.school,
+          `${s.currentSlide}/14`,
+          s.xp || 0,
+          s.draft?.riasec?.R || 0,
+          s.draft?.riasec?.I || 0,
+          s.draft?.riasec?.A || 0,
+          s.draft?.riasec?.S || 0,
+          s.draft?.riasec?.E || 0,
+          s.draft?.riasec?.C || 0,
+          s.draft?.actionStep || "-"
+        ]);
+        downloadCsv("rekap_siswa_karierku_deck.csv", headers, rows);
+        addToast("File CSV Rekap Siswa berhasil diunduh.", "success");
+      };
+
+      const exportInstrumentCsv = (type) => {
+        const list = db.instruments[type] || [];
+        if (type === "ujifungsi") {
+          const headers = ["Reviewer", "Tanggal", "Komponen Berfungsi", "Catatan"];
+          const rows = list.map(item => [
+            item.reviewer,
+            formatTime(item.created_at),
+            `${Object.values(item.items || {}).filter(v => v === "Berfungsi").length}/${INSTRUMENT_QUESTIONS.ujifungsi.length}`,
+            item.notes || "-"
+          ]);
+          downloadCsv("rekap_ujifungsi_karierku_deck.csv", headers, rows);
+        } else {
+          const headers = ["Responden", "Tanggal", "Skor Butir", "Rata-rata", "Catatan Terbuka"];
+          const rows = list.map(item => {
+            const sc = item.scores || [];
+            const avg = sc.length ? (sc.reduce((a, b) => a + b, 0) / sc.length).toFixed(2) : "0";
+            return [item.respondent, formatTime(item.created_at), sc.join(" | "), avg, item.openNote || "-"];
+          });
+          downloadCsv(`rekap_${type}_karierku_deck.csv`, headers, rows);
+        }
+        addToast(`Rekap CSV (${type}) berhasil diunduh.`, "success");
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col justify-between">
+          <div className="w-[92%] max-w-[1200px] mx-auto py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* Sidebar Kiri Ramping */}
+            <aside className="lg:col-span-3 pillowy-card p-4 space-y-3.5">
+              <div className="pb-2 border-b border-cobalt-100 flex items-center justify-between">
+                <BrandLogo />
+              </div>
+
+              <div className="p-3 rounded-2xl bg-sunshine-50 border border-sunshine-200 flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-full bg-cobalt-500 text-white font-display font-bold flex items-center justify-center shrink-0">
+                  ZM
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-bold text-navy-900 truncate">{currentBk?.name || "Zuraida Mikyal"}</div>
+                  <div className="text-[11px] font-extrabold text-navy-500">Guru BK · Fasilitator</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between px-3 py-1.5 rounded-full bg-cobalt-50 border border-cobalt-100 text-[11px] font-extrabold text-navy-700">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className={`w-2 h-2 rounded-full ${sbConnected ? "bg-cobalt-500" : "bg-sunshine-500"}`} />
+                  {sbConnected ? "Terhubung ke Supabase" : "Mode Lokal"}
+                </span>
+                <button onClick={onSyncNow} className="text-cobalt-600 underline cursor-pointer">Sync</button>
+              </div>
+
+              <nav className="space-y-1.5">
+                {[
+                  { id: "ringkasan", label: "Ringkasan Kelas" },
+                  { id: "siswa", label: "Rekap Siswa" },
+                  { id: "instrumen", label: "Instrumen & Evaluasi" },
+                  { id: "materi", label: "Materi & QR PDF" },
+                  { id: "ekspor", label: "Ekspor Laporan" }
+                ].map(item => (
+                  <button
+                    key={item.id}
+                    onClick={() => setBkTab(item.id)}
+                    className={`w-full text-left px-4 py-2.5 rounded-full font-display text-sm font-bold transition cursor-pointer ${
+                      bkTab === item.id
+                        ? "btn-pillowy-blue justify-start"
+                        : "bg-cobalt-50/70 text-navy-700 hover:bg-cobalt-100"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+
+              <button onClick={onLogout} className="w-full btn-pillowy btn-pillowy-white py-2 text-xs">
+                Keluar Portal BK
+              </button>
+            </aside>
+
+            {/* Konten Utama Kanan */}
+            <main className="lg:col-span-9 space-y-4">
+              {bkTab === "ringkasan" && (
+                <div className="space-y-4 fade-slide-up">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h1 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">Portal Guru BK — Ringkasan Kelas</h1>
+                    <button onClick={exportStudentsCsv} className="btn-pillowy btn-pillowy-amber px-4 py-2 text-xs">
+                      Unduh Rekap CSV
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div className="pillowy-card p-4 border-b-cobalt-500">
+                      <div className="text-xs font-extrabold text-navy-500">Siswa Bereksplorasi</div>
+                      <div className="font-display text-3xl font-bold text-cobalt-600 mt-1">{db.submissions.length} Siswa</div>
+                      <div className="text-[11px] font-bold text-navy-400">Terdaftar: {db.students.length} akun</div>
+                    </div>
+                    <div className="pillowy-card p-4 border-b-sunshine-500">
+                      <div className="text-xs font-extrabold text-navy-500">Rata-rata Kuis Pemahaman</div>
+                      <div className="font-display text-3xl font-bold text-sunshine-600 mt-1">{avgQuiz}%</div>
+                      <div className="text-[11px] font-bold text-navy-400">Dari 5 butir kuis formatif</div>
+                    </div>
+                    <div className="pillowy-card p-4 border-b-cobalt-500">
+                      <div className="text-xs font-extrabold text-navy-500">Kelayakan Respons Pengguna</div>
+                      <div className="font-display text-3xl font-bold text-cobalt-600 mt-1">{responsPct}%</div>
+                      <div className="text-[11px] font-bold text-navy-400">Skor {responsAvg} / 4.0 ({db.instruments.respons.length} responden)</div>
+                    </div>
+                  </div>
+
+                  <div className="pillowy-card p-5 space-y-3">
+                    <h2 className="font-display text-lg font-bold text-navy-900">Sebaran Rata-rata Minat RIASEC Kelas (Skala 1–4)</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {RIASEC_ITEMS.map(item => {
+                        const val = riasecAvg[item.code] || 0;
+                        const pct = Math.min(100, Math.round((val / 4) * 100));
+                        return (
+                          <div key={item.code} className="space-y-1">
+                            <div className="flex justify-between text-xs font-extrabold text-navy-700">
+                              <span>{item.code} · {item.name}</span>
+                              <span className="text-cobalt-600">{val} / 4.0</span>
+                            </div>
+                            <div className="h-3 rounded-full bg-cobalt-50 border border-cobalt-100 overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-cobalt-500 to-sunshine-400 transition-all duration-500"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {bkTab === "siswa" && (
+                <div className="pillowy-card p-5 space-y-4 fade-slide-up">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-display text-2xl font-bold text-navy-900">Rekap Eksplorasi Siswa ({filteredSubs.length})</h1>
+                    <input
+                      value={searchQ}
+                      onChange={e => setSearchQ(e.target.value)}
+                      placeholder="Cari nama, NIS, atau kelas..."
+                      className="px-4 py-2 text-xs sm:text-sm pillowy-input w-full sm:w-64"
+                    />
+                  </div>
+                  <div className="space-y-2.5">
+                    {filteredSubs.length === 0 ? (
+                      <p className="text-sm font-bold text-navy-400 py-6 text-center">Belum ada data siswa yang cocok.</p>
+                    ) : (
+                      filteredSubs.map(sub => (
+                        <div key={sub.nis} className="pillowy-tile p-3.5 flex flex-wrap items-center justify-between gap-3">
+                          <div>
+                            <div className="font-display text-base font-bold text-navy-900">
+                              {sub.studentName} <span className="text-xs text-cobalt-600">· Kelas {sub.kelas}</span>
+                            </div>
+                            <div className="text-xs font-bold text-navy-500">
+                              NIS {sub.nis} · {sub.school} · Progres Slide {sub.currentSlide}/14 · {sub.xp || 0} XP
+                            </div>
+                          </div>
+                          <button onClick={() => onOpenDetail(sub)} className="btn-pillowy btn-pillowy-blue px-4 py-1.5 text-xs">
+                            Lihat Profil &amp; Radar
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {bkTab === "instrumen" && (
+                <div className="space-y-4 fade-slide-up">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h1 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">Instrumen Pengumpulan Data (Bab 3.6)</h1>
+                      <p className="text-xs font-bold text-navy-500">Bagikan tautan form kepada siswa/reviewer agar respons masuk otomatis ke tabel ini.</p>
+                    </div>
+                    <button onClick={() => exportInstrumentCsv(instSubTab)} className="btn-pillowy btn-pillowy-amber px-4 py-2 text-xs">
+                      Ekspor CSV Tab Ini
+                    </button>
+                  </div>
+
+                  {/* 3 Tab Instrumen */}
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { id: "kebutuhan", label: `Angket Kebutuhan (${db.instruments.kebutuhan.length})` },
+                      { id: "respons", label: `Angket Respons (${db.instruments.respons.length})` },
+                      { id: "ujifungsi", label: `Checklist Uji Fungsi (${db.instruments.ujifungsi.length})` }
+                    ].map(tab => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setInstSubTab(tab.id)}
+                        className={`btn-pillowy px-4 py-2 text-xs sm:text-sm ${
+                          instSubTab === tab.id ? "btn-pillowy-blue" : "btn-pillowy-white"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Panel Aksi Buka & Salin Link Form */}
+                  <div className="pillowy-card p-5 space-y-4">
+                    <div className="p-4 rounded-2xl bg-cobalt-50 border border-cobalt-200 flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <div className="font-display text-base font-bold text-navy-900">
+                          Tautan Publik:{" "}
+                          {instSubTab === "kebutuhan"
+                            ? "Angket Kebutuhan Awal"
+                            : instSubTab === "respons"
+                              ? "Angket Respons Pengguna"
+                              : "Checklist Uji Fungsi"}
+                        </div>
+                        <div className="text-xs font-bold text-navy-500">
+                          Siswa/dosen dapat mengisi langsung tanpa login, hasil tersimpan ke Supabase &amp; rekap ini.
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={() => onOpenPublicForm(instSubTab)}
+                          className="btn-pillowy btn-pillowy-blue px-4 py-2 text-xs"
+                        >
+                          Buka Form
+                        </button>
+                        <button
+                          onClick={() => onCopyFormLink(instSubTab)}
+                          className="btn-pillowy btn-pillowy-amber px-4 py-2 text-xs"
+                        >
+                          Salin Link Form
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Ringkasan Metrik Instrumen Aktif */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="pillowy-tile p-3.5">
+                        <div className="text-[11px] font-extrabold text-navy-500">Total Responden</div>
+                        <div className="font-display text-2xl font-bold text-cobalt-600">
+                          {(db.instruments[instSubTab] || []).length} Data
+                        </div>
+                      </div>
+                      <div className="pillowy-tile p-3.5">
+                        <div className="text-[11px] font-extrabold text-navy-500">
+                          {instSubTab === "ujifungsi" ? "Komponen Lolos Uji" : "Rata-rata Skor Likert"}
+                        </div>
+                        <div className="font-display text-2xl font-bold text-sunshine-600">
+                          {instSubTab === "ujifungsi"
+                            ? `${ujiPassCount} / ${INSTRUMENT_QUESTIONS.ujifungsi.length} Lolos`
+                            : `${instSubTab === "kebutuhan" ? kebutuhanAvg : responsAvg} / 4.0`}
+                        </div>
+                      </div>
+                      <div className="pillowy-tile p-3.5">
+                        <div className="text-[11px] font-extrabold text-navy-500">Persentase Kelayakan</div>
+                        <div className="font-display text-2xl font-bold text-cobalt-600">
+                          {instSubTab === "ujifungsi"
+                            ? `${Math.round((ujiPassCount / INSTRUMENT_QUESTIONS.ujifungsi.length) * 100)}%`
+                            : `${Math.round(((instSubTab === "kebutuhan" ? kebutuhanAvg : responsAvg) / 4) * 100)}%`}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Tabel Daftar Respons Terbaru */}
+                    <div className="space-y-2">
+                      <div className="font-display text-sm font-bold text-navy-900">Data Masuk Terbaru</div>
+                      {(db.instruments[instSubTab] || []).map(item => (
+                        <div key={item.id} className="pillowy-tile p-3.5 text-xs sm:text-sm space-y-1">
+                          <div className="flex flex-wrap justify-between gap-2 font-extrabold text-navy-900">
+                            <span>{item.respondent || item.reviewer}</span>
+                            <span className="text-cobalt-600">
+                              {instSubTab === "ujifungsi"
+                                ? `${Object.values(item.items || {}).filter(v => v === "Berfungsi").length}/${INSTRUMENT_QUESTIONS.ujifungsi.length} Berfungsi`
+                                : `Rerata: ${((item.scores || []).reduce((a, b) => a + b, 0) / ((item.scores || []).length || 1)).toFixed(2)} / 4`}
+                            </span>
+                          </div>
+                          <p className="text-xs font-bold text-navy-500">
+                            Catatan: {item.openNote || item.notes || "Tidak ada catatan tambahan."}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {bkTab === "materi" && (
+                <form
+                  onSubmit={e => {
+                    e.preventDefault();
+                    onSaveMaterials({
+                      videoUrl: toYoutubeEmbed(matVideo),
+                      videoTitle: matTitle.trim() || db.materials.videoTitle,
+                      pdfQrUrl: matQr.trim() || DEFAULT_PDF_QR_URL,
+                      bkName: matBkName.trim() || "Zuraida Mikyal",
+                      bkWa: matBkWa.trim() || DEFAULT_BK_WA
+                    });
+                  }}
+                  className="pillowy-card p-5 space-y-4 fade-slide-up"
+                >
+                  <h1 className="font-display text-2xl font-bold text-navy-900">Kelola Materi, Video &amp; QR PDF</h1>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">Link Video YouTube (Slide 4)</label>
+                      <input value={matVideo} onChange={e => setMatVideo(e.target.value)} className="w-full px-3.5 py-2.5 text-sm pillowy-input" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">Judul Video Pembuka</label>
+                      <input value={matTitle} onChange={e => setMatTitle(e.target.value)} className="w-full px-3.5 py-2.5 text-sm pillowy-input" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">Link PDF Materi untuk QR Code (Slide 7)</label>
+                      <input value={matQr} onChange={e => setMatQr(e.target.value)} className="w-full px-3.5 py-2.5 text-sm pillowy-input" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">Nama Guru BK Konsultasi (Slide 13)</label>
+                      <input value={matBkName} onChange={e => setMatBkName(e.target.value)} className="w-full px-3.5 py-2.5 text-sm pillowy-input" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">Nomor WhatsApp Konsultasi</label>
+                      <input value={matBkWa} onChange={e => setMatBkWa(e.target.value)} className="w-full px-3.5 py-2.5 text-sm pillowy-input" />
+                    </div>
+                  </div>
+                  <button type="submit" className="btn-pillowy btn-pillowy-blue px-6 py-2.5 text-sm">
+                    Simpan Perubahan Materi
+                  </button>
+                </form>
+              )}
+
+              {bkTab === "ekspor" && (
+                <div className="pillowy-card p-6 space-y-4 fade-slide-up">
+                  <h1 className="font-display text-2xl font-bold text-navy-900">Ekspor Laporan Layanan BK (CSV)</h1>
+                  <p className="text-sm font-bold text-navy-500">
+                    Unduh data hasil eksplorasi siswa maupun instrumen penelitian Bab 3.6 dalam format spreadsheet (.csv) yang siap diolah di Excel.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onClick={exportStudentsCsv} className="btn-pillowy btn-pillowy-blue py-3 text-sm">
+                      Unduh CSV Rekap Siswa
+                    </button>
+                    <button onClick={() => exportInstrumentCsv("kebutuhan")} className="btn-pillowy btn-pillowy-amber py-3 text-sm">
+                      Unduh CSV Angket Kebutuhan
+                    </button>
+                    <button onClick={() => exportInstrumentCsv("respons")} className="btn-pillowy btn-pillowy-amber py-3 text-sm">
+                      Unduh CSV Angket Respons
+                    </button>
+                    <button onClick={() => exportInstrumentCsv("ujifungsi")} className="btn-pillowy btn-pillowy-white py-3 text-sm">
+                      Unduh CSV Checklist Uji Fungsi
+                    </button>
+                  </div>
+                </div>
+              )}
+            </main>
+          </div>
+          <FooterStrip />
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       7. KOMPONEN DASHBOARD ADMIN (SEKOLAH, AKUN BK, SISWA, LOG & SUPABASE)
+       ========================================================================= */
+    function AdminPortalPanel({
+      db,
+      sbConnected,
+      onLogout,
+      onAddSchool,
+      onDeleteSchool,
+      onAddBk,
+      onDeleteBk,
+      onDeleteStudent,
+      onSyncNow
+    }) {
+      const [adminTab, setAdminTab] = useState("sekolah");
+      const [newSchName, setNewSchName] = useState("");
+      const [newSchCity, setNewSchCity] = useState("");
+      const [newBkName, setNewBkName] = useState("");
+      const [newBkUser, setNewBkUser] = useState("");
+      const [newBkPass, setNewBkPass] = useState("");
+
+      return (
+        <div className="min-h-screen flex flex-col justify-between">
+          <div className="w-[92%] max-w-[1200px] mx-auto py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <aside className="lg:col-span-3 pillowy-card p-4 space-y-3.5">
+              <div className="pb-2 border-b border-cobalt-100">
+                <BrandLogo />
+              </div>
+              <div className="p-3 rounded-2xl bg-cobalt-50 border border-cobalt-200">
+                <div className="font-display text-sm font-bold text-navy-900">{ADMIN_ACCOUNT.name}</div>
+                <div className="text-[11px] font-extrabold text-cobalt-600">
+                  {sbConnected ? "● Terhubung ke Supabase" : "● Mode Lokal"}
+                </div>
+              </div>
+              <nav className="space-y-1.5">
+                {[
+                  { id: "sekolah", label: "Daftar Sekolah" },
+                  { id: "bk", label: "Akun Guru BK" },
+                  { id: "siswa", label: "Akun Siswa" },
+                  { id: "logs", label: "Log & Supabase" }
+                ].map(t => (
+                  <button
+                    key={t.id}
+                    onClick={() => setAdminTab(t.id)}
+                    className={`w-full text-left px-4 py-2.5 rounded-full font-display text-sm font-bold transition cursor-pointer ${
+                      adminTab === t.id ? "btn-pillowy-amber justify-start" : "bg-cobalt-50/70 text-navy-700 hover:bg-cobalt-100"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </nav>
+              <button onClick={onLogout} className="w-full btn-pillowy btn-pillowy-white py-2 text-xs">
+                Keluar Admin
+              </button>
+            </aside>
+
+            <main className="lg:col-span-9 space-y-4">
+              {adminTab === "sekolah" && (
+                <div className="space-y-4 fade-slide-up">
+                  <form
+                    onSubmit={e => {
+                      e.preventDefault();
+                      if (!newSchName.trim()) return;
+                      onAddSchool(newSchName.trim(), newSchCity.trim() || "-");
+                      setNewSchName("");
+                      setNewSchCity("");
+                    }}
+                    className="pillowy-card p-5 space-y-3"
+                  >
+                    <h1 className="font-display text-2xl font-bold text-navy-900">Kelola Sekolah Sasaran</h1>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <input value={newSchName} onChange={e => setNewSchName(e.target.value)} required placeholder="Nama SMA / MA" className="px-3.5 py-2 text-sm pillowy-input" />
+                      <input value={newSchCity} onChange={e => setNewSchCity(e.target.value)} placeholder="Kota / Kabupaten" className="px-3.5 py-2 text-sm pillowy-input" />
+                      <button type="submit" className="btn-pillowy btn-pillowy-blue py-2 text-sm">+ Tambah Sekolah</button>
+                    </div>
+                  </form>
+                  <div className="pillowy-card p-5 space-y-2.5">
+                    {db.schools.map(s => (
+                      <div key={s.id} className="pillowy-tile p-3.5 flex items-center justify-between text-sm font-extrabold">
+                        <span>{s.name} <span className="text-xs text-navy-400">· {s.city}</span></span>
+                        <button onClick={() => onDeleteSchool(s.id)} className="btn-pillowy btn-pillowy-danger px-4 py-1.5 text-xs">
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {adminTab === "bk" && (
+                <div className="space-y-4 fade-slide-up">
+                  <form
+                    onSubmit={e => {
+                      e.preventDefault();
+                      if (!newBkName.trim() || !newBkUser.trim() || !newBkPass.trim()) return;
+                      onAddBk(newBkName.trim(), newBkUser.trim(), newBkPass.trim());
+                      setNewBkName("");
+                      setNewBkUser("");
+                      setNewBkPass("");
+                    }}
+                    className="pillowy-card p-5 space-y-3"
+                  >
+                    <h1 className="font-display text-2xl font-bold text-navy-900">Kelola Akun Guru BK</h1>
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                      <input value={newBkName} onChange={e => setNewBkName(e.target.value)} required placeholder="Nama Guru BK" className="px-3.5 py-2 text-sm pillowy-input" />
+                      <input value={newBkUser} onChange={e => setNewBkUser(e.target.value)} required placeholder="Username" className="px-3.5 py-2 text-sm pillowy-input" />
+                      <input value={newBkPass} onChange={e => setNewBkPass(e.target.value)} required placeholder="Kata Sandi" className="px-3.5 py-2 text-sm pillowy-input" />
+                      <button type="submit" className="btn-pillowy btn-pillowy-blue py-2 text-sm">+ Tambah BK</button>
+                    </div>
+                  </form>
+                  <div className="pillowy-card p-5 space-y-2.5">
+                    {db.bkAccounts.map(b => (
+                      <div key={b.id} className="pillowy-tile p-3.5 flex items-center justify-between text-sm font-extrabold">
+                        <span>{b.name} <span className="text-xs text-cobalt-600">({b.username})</span></span>
+                        <button onClick={() => onDeleteBk(b.id)} className="btn-pillowy btn-pillowy-danger px-4 py-1.5 text-xs">
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {adminTab === "siswa" && (
+                <div className="pillowy-card p-5 space-y-3 fade-slide-up">
+                  <h1 className="font-display text-2xl font-bold text-navy-900">Daftar Akun Siswa ({db.students.length})</h1>
+                  {db.students.map(s => (
+                    <div key={s.nis} className="pillowy-tile p-3.5 flex items-center justify-between text-sm font-extrabold">
+                      <span>{s.name} · NIS {s.nis} · Kelas {s.kelas}</span>
+                      <button onClick={() => onDeleteStudent(s.nis)} className="btn-pillowy btn-pillowy-danger px-4 py-1.5 text-xs">
+                        Hapus
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {adminTab === "logs" && (
+                <div className="pillowy-card p-5 space-y-3 fade-slide-up">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="font-display text-xl font-bold text-navy-900">
+                      Log Aktivitas &amp; Status Supabase ({sbConnected ? "Terhubung ke Supabase" : "Mode Lokal"})
+                    </div>
+                    <button onClick={onSyncNow} className="btn-pillowy btn-pillowy-blue px-4 py-1.5 text-xs">
+                      Sinkronkan Supabase
+                    </button>
+                  </div>
+                  {db.logs.slice(0, 15).map(l => (
+                    <div key={l.id} className="flex justify-between gap-3 text-xs sm:text-sm font-bold border-b border-cobalt-100 py-2">
+                      <span><strong>{l.action}</strong> — {l.detail}</span>
+                      <span className="text-navy-400 shrink-0">{l.time}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </main>
+          </div>
+          <FooterStrip />
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       8. KOMPONEN UTAMA APLIKASI (APP)
+       ========================================================================= */
+    function App() {
+      const [db, setDb] = useState(loadLocalDb);
+      const [sbConnected, setSbConnected] = useState(false);
+      const sbRef = useRef(null);
+
+      const [view, setView] = useState("landing"); // landing | deck | bk | admin | publicForm
+      const [publicFormType, setPublicFormType] = useState("respons");
+      const [publicFormDone, setPublicFormDone] = useState(false);
+
+      const [slide, setSlide] = useState(1);
+      const [projectorGuest, setProjectorGuest] = useState(false);
+      const [currentStudent, setCurrentStudent] = useState(null);
+      const [currentBk, setCurrentBk] = useState(null);
+      const [draft, setDraft] = useState(createEmptyDraft);
+      const [selectedRiasec, setSelectedRiasec] = useState("I");
+
+      // Mascot state
+      const [aeroTipIdx, setAeroTipIdx] = useState(0);
+      const [aeroDeg, setAeroDeg] = useState(28);
+      const [aeroJumping, setAeroJumping] = useState(false);
+
+      // Auth modal state
+      const [authOpen, setAuthOpen] = useState(false);
+      const [authRole, setAuthRole] = useState("siswa");
+      const [siswaTab, setSiswaTab] = useState("login");
+      const [showPass, setShowPass] = useState(false);
+      const [authErr, setAuthErr] = useState("");
+      const [loginNis, setLoginNis] = useState("");
+      const [loginPass, setLoginPass] = useState("");
+      const [regNis, setRegNis] = useState("");
+      const [regName, setRegName] = useState("");
+      const [regKelas, setRegKelas] = useState("XI");
+      const [regSchool, setRegSchool] = useState(() => loadLocalDb().schools[0]?.name || "SMA Negeri 1 Bandar Lampung");
+      const [regPass, setRegPass] = useState("");
+      const [staffUser, setStaffUser] = useState("");
+      const [staffPass, setStaffPass] = useState("");
+
+      // Detail modal & Toast
+      const [detailModalStudent, setDetailModalStudent] = useState(null);
+      const [toasts, setToasts] = useState([]);
+
+      const addToast = (msg, type = "info") => {
+        const id = Date.now() + Math.random();
+        setToasts(prev => [...prev, { id, msg, type }]);
+        setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 3400);
+      };
+
+      const pokeAero = () => {
+        setAeroTipIdx(i => (i + 1) % AERO_TIPS.length);
+        setAeroDeg(d => (d + 75) % 360);
+        setAeroJumping(true);
+        setTimeout(() => setAeroJumping(false), 540);
+      };
+
+      // Simpan otomatis ke localStorage
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (_) {}
+      }, [db]);
+
+      // Deteksi parameter URL ?form=kebutuhan|respons|ujifungsi
+      useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const f = params.get("form");
+        if (["kebutuhan", "respons", "ujifungsi"].includes(f)) {
+          setPublicFormType(f);
+          setPublicFormDone(false);
+          setView("publicForm");
+        }
+      }, []);
+
+      // Navigasi keyboard layaknya PowerPoint (Panah Kiri/Kanan)
+      useEffect(() => {
+        if (view !== "deck") return;
+        const onKey = (e) => {
+          const tag = (e.target?.tagName || "").toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (e.key === "ArrowRight") setSlide(s => Math.min(14, s + 1));
+          if (e.key === "ArrowLeft") setSlide(s => Math.max(1, s - 1));
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [view]);
+
+      // Push log lokal + Supabase
+      const pushLog = (action, detail, actor = "Sistem") => {
+        const nowIso = new Date().toISOString();
+        const entry = { id: `log-${Date.now()}`, action, detail, actor, time: formatTime(nowIso) };
+        setDb(prev => ({ ...prev, logs: [entry, ...prev.logs].slice(0, 60) }));
+        if (sbRef.current && sbConnected) {
+          sbRef.current.from(SUPABASE_CONFIG.tables.logs).insert({
+            id: entry.id,
+            action: entry.action,
+            detail: entry.detail,
+            actor: entry.actor,
+            created_at: nowIso
+          }).then(() => {}).catch(() => {});
+        }
+      };
+
+      // Sinkronisasi penuh 6 tabel Supabase
+      const syncFromSupabase = async (silent = true) => {
+        if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey || !window.supabase?.createClient) {
+          setSbConnected(false);
+          return false;
+        }
+        try {
+          if (!sbRef.current) {
+            sbRef.current = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey);
+          }
+          const sb = sbRef.current;
+
+          const [matRes, stRes, subRes, instRes, ssRes, logRes] = await Promise.all([
+            sb.from(SUPABASE_CONFIG.tables.materials).select("*"),
+            sb.from(SUPABASE_CONFIG.tables.students).select("*").order("created_at", { ascending: false }),
+            sb.from(SUPABASE_CONFIG.tables.submissions).select("*").order("updated_at", { ascending: false }),
+            sb.from(SUPABASE_CONFIG.tables.instruments).select("*").order("created_at", { ascending: false }),
+            sb.from(SUPABASE_CONFIG.tables.schoolsStaff).select("*"),
+            sb.from(SUPABASE_CONFIG.tables.logs).select("*").order("created_at", { ascending: false }).limit(60)
+          ]);
+
+          if (matRes.error && stRes.error) {
+            setSbConnected(false);
+            if (!silent) addToast("Gagal terhubung ke Supabase. Menggunakan Mode Lokal.", "warn");
+            return false;
+          }
+
+          setSbConnected(true);
+
+          const matRows = matRes.data || [];
+          const configRow = matRows.find(r => r.key === "config");
+          if (!configRow) {
+            const seedConfig = {
+              videoUrl: DEFAULT_VIDEO_URL,
+              videoTitle: "Mengetahui Tujuan Hidup dan Merencanakan Masa Depan - Satu Persen",
+              pdfUrl: DEFAULT_PDF_QR_URL,
+              bkName: "Zuraida Mikyal",
+              bkWhatsapp: DEFAULT_BK_WA
+            };
+            sb.from(SUPABASE_CONFIG.tables.materials).upsert(
+              { key: "config", value: seedConfig, updated_at: new Date().toISOString() },
+              { onConflict: "key" }
+            ).then(() => {}).catch(() => {});
+          }
+
+          setDb(prev => {
+            const next = { ...prev };
+
+            if (configRow && configRow.value) {
+              const v = configRow.value;
+              next.materials = {
+                ...prev.materials,
+                videoUrl: toYoutubeEmbed(v.videoUrl || prev.materials.videoUrl),
+                videoTitle: v.videoTitle || prev.materials.videoTitle,
+                pdfQrUrl: v.pdfUrl || v.pdfQrUrl || prev.materials.pdfQrUrl,
+                bkName: v.bkName || prev.materials.bkName,
+                bkWa: v.bkWhatsapp || v.bkWa || prev.materials.bkWa
+              };
+            }
+
+            if (ssRes.data && ssRes.data.length) {
+              const schRow = ssRes.data.find(r => r.key === "schools");
+              const staffRow = ssRes.data.find(r => r.key === "staff");
+              if (schRow && Array.isArray(schRow.value) && schRow.value.length) next.schools = schRow.value;
+              if (staffRow && Array.isArray(staffRow.value) && staffRow.value.length) next.bkAccounts = staffRow.value;
+            }
+
+            if (stRes.data && stRes.data.length) {
+              next.students = stRes.data.map(r => ({
+                id: r.id || `st_${r.nis}`,
+                nis: r.nis,
+                name: r.name,
+                kelas: r.grade || "XI",
+                school: r.school || next.schools[0]?.name || "SMA",
+                password: r.password,
+                created_at: r.created_at
+              }));
+            }
+
+            if (subRes.data && subRes.data.length) {
+              next.submissions = subRes.data.map(r => {
+                const base = createEmptyDraft();
+                const ref = r.reflections || {};
+                const scct = r.scct_map || {};
+                const act = r.action_plan || {};
+                return {
+                  nis: r.student_nis,
+                  studentName: r.student_name || r.student_nis,
+                  kelas: r.student_grade || "XI",
+                  school: r.student_school || "SMA",
+                  currentSlide: r.current_slide || 1,
+                  draft: {
+                    ...base,
+                    videoNote: ref.videoNote || "",
+                    activities: ref.activities || [],
+                    strengths: ref.strengths || [],
+                    values: ref.values || [],
+                    selfNote: ref.selfNote || "",
+                    savedCareers: ref.savedCareers || [],
+                    riasec: r.riasec_scores || base.riasec,
+                    riasecReason: r.riasec_notes || "",
+                    alternatives: Array.isArray(r.comparisons) && r.comparisons.length ? r.comparisons : base.alternatives,
+                    supports: scct.supports || [],
+                    obstacles: scct.obstacles || [],
+                    scctStrategy: scct.scctStrategy || "",
+                    quizAnswers: r.quiz_answers || {},
+                    actionStep: act.actionStep || "",
+                    actionInfo: act.actionInfo || "",
+                    actionPerson: act.actionPerson || "",
+                    commitChecks: Array.isArray(act.commitChecks) ? act.commitChecks : base.commitChecks
+                  },
+                  xp: r.xp || 0,
+                  updated_at: r.updated_at
+                };
+              });
+            }
+
+            if (instRes.data && instRes.data.length) {
+              const keb = [];
+              const res = [];
+              const uji = [];
+              instRes.data.forEach(r => {
+                if (r.instrument_type === "kebutuhan") {
+                  keb.push({
+                    id: r.id,
+                    respondent: r.respondent_name || "Siswa Anonim",
+                    scores: Array.isArray(r.answers) ? r.answers : [],
+                    openNote: r.notes || "",
+                    created_at: r.created_at
+                  });
+                } else if (r.instrument_type === "respons") {
+                  res.push({
+                    id: r.id,
+                    respondent: r.respondent_name || "Siswa Anonim",
+                    scores: Array.isArray(r.answers) ? r.answers : [],
+                    openNote: r.notes || "",
+                    created_at: r.created_at
+                  });
+                } else if (r.instrument_type === "ujifungsi") {
+                  uji.push({
+                    id: r.id,
+                    reviewer: r.respondent_name || "Reviewer",
+                    items: (r.answers && typeof r.answers === "object") ? r.answers : {},
+                    notes: r.notes || "",
+                    created_at: r.created_at
+                  });
+                }
+              });
+              next.instruments = {
+                kebutuhan: keb.length ? keb : prev.instruments.kebutuhan,
+                respons: res.length ? res : prev.instruments.respons,
+                ujifungsi: uji.length ? uji : prev.instruments.ujifungsi
+              };
+            }
+
+            if (logRes.data && logRes.data.length) {
+              next.logs = logRes.data.map(l => ({
+                id: l.id,
+                action: l.action,
+                detail: l.detail,
+                actor: l.actor || "Sistem",
+                time: formatTime(l.created_at)
+              }));
+            }
+
+            return next;
+          });
+
+          if (!silent) addToast("Sinkronisasi 6 tabel Supabase berhasil!", "success");
+          return true;
+        } catch (_) {
+          setSbConnected(false);
+          if (!silent) addToast("Koneksi Supabase gagal. Menggunakan Mode Lokal.", "warn");
+          return false;
+        }
+      };
+
+      useEffect(() => {
+        syncFromSupabase(true);
+      }, []);
+
+      // Skor kuis & XP dinamis
+      const quizCorrectCount = useMemo(() => {
+        return QUIZ_QUESTIONS.filter(q => draft.quizAnswers?.[q.id] === q.answer).length;
+      }, [draft.quizAnswers]);
+
+      const quizScorePct = Math.round((quizCorrectCount / QUIZ_QUESTIONS.length) * 100);
+
+      const studentXp = useMemo(() => {
+        let xp = slide * 10;
+        if (draft.videoNote.trim()) xp += 15;
+        if (draft.activities.length || draft.strengths.length) xp += 20;
+        if (draft.riasecReason.trim()) xp += 20;
+        if (draft.savedCareers.length) xp += 15;
+        if (draft.supports.length) xp += 15;
+        xp += quizCorrectCount * 10;
+        if (draft.actionStep.trim()) xp += 25;
+        return xp;
+      }, [slide, draft, quizCorrectCount]);
+
+      // Auto-save progres siswa ke lokal + Supabase (debounced)
+      useEffect(() => {
+        if (view !== "deck" || !currentStudent) return;
+        const nowIso = new Date().toISOString();
+        const payload = {
+          nis: currentStudent.nis,
+          studentName: currentStudent.name,
+          kelas: currentStudent.kelas,
+          school: currentStudent.school,
+          currentSlide: slide,
+          draft,
+          xp: studentXp,
+          updated_at: nowIso
+        };
+        setDb(prev => {
+          const idx = prev.submissions.findIndex(s => s.nis === currentStudent.nis);
+          const next = [...prev.submissions];
+          if (idx >= 0) next[idx] = payload;
+          else next.unshift(payload);
+          return { ...prev, submissions: next };
+        });
+
+        const timer = setTimeout(() => {
+          if (sbRef.current && sbConnected) {
+            sbRef.current.from(SUPABASE_CONFIG.tables.submissions).upsert({
+              id: `sub_${currentStudent.nis}`,
+              student_nis: currentStudent.nis,
+              student_name: currentStudent.name,
+              student_grade: currentStudent.kelas,
+              student_school: currentStudent.school,
+              current_slide: slide,
+              reflections: {
+                videoNote: draft.videoNote,
+                activities: draft.activities,
+                strengths: draft.strengths,
+                values: draft.values,
+                selfNote: draft.selfNote,
+                savedCareers: draft.savedCareers
+              },
+              riasec_scores: draft.riasec,
+              riasec_notes: draft.riasecReason,
+              comparisons: draft.alternatives,
+              scct_map: {
+                supports: draft.supports,
+                obstacles: draft.obstacles,
+                scctStrategy: draft.scctStrategy
+              },
+              quiz_answers: draft.quizAnswers,
+              quiz_score: quizScorePct,
+              action_plan: {
+                actionStep: draft.actionStep,
+                actionInfo: draft.actionInfo,
+                actionPerson: draft.actionPerson,
+                commitChecks: draft.commitChecks
+              },
+              xp: studentXp,
+              updated_at: nowIso
+            }, { onConflict: "student_nis" }).then(() => {}).catch(() => {});
+          }
+        }, 450);
+
+        return () => clearTimeout(timer);
+      }, [draft, slide, studentXp, quizScorePct, currentStudent, view, sbConnected]);
+
+      /* ---------- Aksi Auth & Navigasi ---------- */
+      const openAuth = (role = "siswa") => {
+        setAuthRole(role);
+        setAuthErr("");
+        setShowPass(false);
+        setAuthOpen(true);
+      };
+
+      const hydrateDraftForStudent = (st) => {
+        const found = db.submissions.find(s => s.nis === st.nis);
+        if (found?.draft) {
+          setDraft({ ...createEmptyDraft(), ...found.draft });
+          setSlide(found.currentSlide || 1);
+        } else {
+          setDraft(createEmptyDraft());
+          setSlide(1);
+        }
+      };
+
+      const handleStudentLogin = (e) => {
+        e.preventDefault();
+        const nis = loginNis.trim();
+        const pass = loginPass.trim();
+        const found = db.students.find(
+          s => String(s.nis).toLowerCase() === nis.toLowerCase() && s.password === pass
+        );
+        if (!found) {
+          setAuthErr("NIS/Username atau kata sandi tidak sesuai.");
+          return;
+        }
+        setCurrentStudent(found);
+        setProjectorGuest(false);
+        hydrateDraftForStudent(found);
+        setAuthOpen(false);
+        setView("deck");
+        pushLog("Masuk Siswa", `${found.name} membuka KarierKu Deck.`, found.name);
+        addToast(`Selamat datang kembali, ${found.name}!`, "success");
+      };
+
+      const handleStudentRegister = async (e) => {
+        e.preventDefault();
+        const nis = regNis.trim();
+        const name = regName.trim();
+        const password = regPass.trim();
+        const school = (regSchool || db.schools[0]?.name || "SMA").trim();
+
+        if (!nis || !name || !password) {
+          setAuthErr("Mohon lengkapi NIS, Nama/Inisial, dan Kata Sandi.");
+          return;
+        }
+        if (db.students.some(s => String(s.nis).toLowerCase() === nis.toLowerCase())) {
+          setAuthErr("NIS sudah terdaftar. Silakan gunakan tab Masuk.");
+          return;
+        }
+
+        const newStudent = {
+          id: `st_${nis}`,
+          nis,
+          name,
+          kelas: regKelas,
+          school,
+          password,
+          created_at: new Date().toISOString()
+        };
+
+        setDb(prev => ({ ...prev, students: [newStudent, ...prev.students] }));
+
+        if (sbRef.current && sbConnected) {
+          try {
+            await sbRef.current.from(SUPABASE_CONFIG.tables.students).upsert({
+              id: newStudent.id,
+              nis: newStudent.nis,
+              name: newStudent.name,
+              grade: newStudent.kelas,
+              school: newStudent.school,
+              password: newStudent.password,
+              created_at: newStudent.created_at
+            }, { onConflict: "nis" });
+          } catch (_) {}
+        }
+
+        setCurrentStudent(newStudent);
+        setProjectorGuest(false);
+        setDraft(createEmptyDraft());
+        setSlide(1);
+        setAuthOpen(false);
+        setView("deck");
+        pushLog("Daftar Mandiri Siswa", `${name} (Kelas ${regKelas}, ${school}) mendaftar.`, name);
+        addToast("Akun berhasil dibuat! Selamat menjelajah.", "success");
+      };
+
+      const handleStaffLogin = (e) => {
+        e.preventDefault();
+        const u = staffUser.trim();
+        const p = staffPass.trim();
+        if (authRole === "admin") {
+          if (u === ADMIN_ACCOUNT.username && p === ADMIN_ACCOUNT.password) {
+            setAuthOpen(false);
+            setView("admin");
+            pushLog("Masuk Admin", "Admin mengakses dashboard sistem.", "Admin");
+            addToast("Berhasil masuk ke Dashboard Admin.", "success");
+            return;
+          }
+          setAuthErr("Username atau kata sandi Admin tidak sesuai.");
+          return;
+        }
+
+        const bk = db.bkAccounts.find(acc => acc.username === u && acc.password === p);
+        if (!bk) {
+          setAuthErr("Username atau kata sandi Guru BK tidak sesuai.");
+          return;
+        }
+        setCurrentBk(bk);
+        setAuthOpen(false);
+        setView("bk");
+        pushLog("Masuk Guru BK", `${bk.name} membuka Portal Guru BK.`, bk.name);
+        addToast(`Selamat datang, ${bk.name}!`, "success");
+      };
+
+      const logoutAll = () => {
+        setCurrentStudent(null);
+        setCurrentBk(null);
+        setProjectorGuest(false);
+        setView("landing");
+        try {
+          if (window.location.search.includes("form=")) {
+            window.history.replaceState({}, "", window.location.pathname);
+          }
+        } catch (_) {}
+      };
+
+      const toggleFullscreen = () => {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (_) {
+          addToast("Mode layar penuh tidak didukung di jendela ini.", "warn");
+        }
+      };
+
+      /* ---------- Aksi Instrumen Publik & Sync Guru BK / Admin ---------- */
+      const openPublicFormDirect = (type) => {
+        setPublicFormType(type);
+        setPublicFormDone(false);
+        setView("publicForm");
+      };
+
+      const copyPublicFormLink = (type) => {
+        const base = window.location.origin + window.location.pathname;
+        const link = `${base}?form=${type}`;
+        const ok = copyTextSafe(link);
+        if (ok) addToast(`Link form (${type}) disalin! Siap dibagikan.`, "success");
+        else addToast(`Tautan form: ?form=${type}`, "info");
+      };
+
+      const submitPublicInstrument = (type, entry) => {
+        setDb(prev => ({
+          ...prev,
+          instruments: { ...prev.instruments, [type]: [entry, ...(prev.instruments[type] || [])] }
+        }));
+        if (sbRef.current && sbConnected) {
+          let calcScore = 0;
+          if (type === "ujifungsi") {
+            const vals = Object.values(entry.items || {});
+            const ok = vals.filter(v => v === "Berfungsi").length;
+            calcScore = vals.length ? Math.round((ok / vals.length) * 100) : 100;
+          } else {
+            const arr = entry.scores || [];
+            calcScore = arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2)) : 0;
+          }
+          sbRef.current.from(SUPABASE_CONFIG.tables.instruments).insert({
+            id: entry.id,
+            instrument_type: type,
+            respondent_name: entry.respondent || entry.reviewer || "Responden",
+            respondent_role: type === "ujifungsi" ? "Reviewer" : "Siswa",
+            respondent_unit: entry.unit || db.schools[0]?.name || "SMA",
+            answers: type === "ujifungsi" ? (entry.items || {}) : (entry.scores || []),
+            score: calcScore,
+            notes: entry.openNote || entry.notes || "",
+            created_at: entry.created_at
+          }).then(() => {}).catch(() => {});
+        }
+        pushLog("Isi Instrumen Publik", `Responden mengisi form ${type}.`, entry.respondent || entry.reviewer || "Responden");
+        triggerConfetti();
+        setPublicFormDone(true);
+      };
+
+      const saveMaterials = (updated) => {
+        setDb(prev => ({ ...prev, materials: updated }));
+        if (sbRef.current && sbConnected) {
+          sbRef.current.from(SUPABASE_CONFIG.tables.materials).upsert({
+            key: "config",
+            value: {
+              videoUrl: updated.videoUrl,
+              videoTitle: updated.videoTitle,
+              pdfUrl: updated.pdfQrUrl,
+              bkName: updated.bkName,
+              bkWhatsapp: updated.bkWa
+            },
+            updated_at: new Date().toISOString()
+          }, { onConflict: "key" }).then(() => {}).catch(() => {});
+        }
+        pushLog("Update Materi & QR", "Guru BK memperbarui Video & QR PDF.", currentBk?.name || "Guru BK");
+        addToast("Materi & QR PDF berhasil diperbarui!", "success");
+      };
+
+      const syncSchoolsStaff = (nextSchools, nextStaff) => {
+        if (!sbRef.current || !sbConnected) return;
+        const nowIso = new Date().toISOString();
+        if (nextSchools) {
+          sbRef.current.from(SUPABASE_CONFIG.tables.schoolsStaff).upsert(
+            { key: "schools", value: nextSchools, updated_at: nowIso },
+            { onConflict: "key" }
+          ).then(() => {}).catch(() => {});
+        }
+        if (nextStaff) {
+          sbRef.current.from(SUPABASE_CONFIG.tables.schoolsStaff).upsert(
+            { key: "staff", value: nextStaff, updated_at: nowIso },
+            { onConflict: "key" }
+          ).then(() => {}).catch(() => {});
+        }
+      };
+
+      /* ---------- Helper Toggle Array di Draft ---------- */
+      const toggleDraftArray = (key, val) => {
+        setDraft(prev => {
+          const arr = prev[key] || [];
+          const exists = arr.includes(val);
+          return { ...prev, [key]: exists ? arr.filter(x => x !== val) : [...arr, val] };
+        });
+      };
+
+      /* =====================================================================
+         9. RENDER 14 SLIDE INTERAKTIF (SESUAI BAB 3.4.1 PROPOSAL)
+         ===================================================================== */
+      const renderSlideContent = () => {
+        const waDigits = sanitizeWaNumber(db.materials.bkWa);
+        const topRiasec = Object.entries(draft.riasec || {})
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(([k]) => k)
+          .join("-");
+        const waMsg = encodeURIComponent(
+          `Halo Ibu ${db.materials.bkName}, saya ${currentStudent?.name || "Siswa SMA"} (Kelas ${currentStudent?.kelas || "-"}). Saya baru selesai menjelajah KarierKu Deck (Kecenderungan awal RIASEC: ${topRiasec}, Rencana: ${draft.actionStep || "masih eksplorasi"}). Saya ingin berkonsultasi mengenai pilihan karier saya.`
+        );
+        const waLink = `https://wa.me/${waDigits}?text=${waMsg}`;
+        const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(db.materials.pdfQrUrl)}`;
+
+        switch (slide) {
+          case 1:
+            return (
+              <div className="space-y-4 fade-slide-up">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                  <div className="lg:col-span-7 space-y-2.5">
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      SLIDE 1 / 14 · SAMPUL &amp; MENU UTAMA
+                    </span>
+                    <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 leading-tight">
+                      Layanan Informasi Karier <span className="text-cobalt-500">Siswa SMA</span>
+                    </h1>
+                    <p className="text-xs sm:text-sm font-bold text-navy-500 leading-relaxed">
+                      Media PowerPoint Interaktif untuk mengenal minat RIASEC, jalur pendidikan lanjutan, dunia kerja, dan rencana langkah karier bersama Guru BK.
+                    </p>
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <button onClick={() => setSlide(2)} className="btn-pillowy btn-pillowy-blue px-5 py-2 text-sm">
+                        Mulai Slide 2 →
+                      </button>
+                      <button onClick={toggleFullscreen} className="btn-pillowy btn-pillowy-amber px-5 py-2 text-sm">
+                        ▶ Mode Proyektor
+                      </button>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-5 p-3.5 rounded-2xl bg-cobalt-50/80 border border-cobalt-100 flex items-center gap-3">
+                    <AeroMascot className="w-20 h-20" needleDeg={aeroDeg} jumping={aeroJumping} onClick={pokeAero} />
+                    <div className="space-y-1">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-cobalt-200 font-display text-[11px] font-bold text-cobalt-700">
+                        Halo, {currentStudent ? currentStudent.name : "Sobat SMA"}!
+                      </span>
+                      <p className="text-xs font-extrabold text-navy-800 leading-snug">{AERO_TIPS[aeroTipIdx]}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
+                  {[
+                    { label: "Kenali Diri", icon: "kenali", target: 5 },
+                    { label: "RIASEC", icon: "riasec", target: 6 },
+                    { label: "Studi Lanjut", icon: "pendidikan", target: 7 },
+                    { label: "Dunia Kerja", icon: "kerja", target: 8 },
+                    { label: "Peta Dukungan", icon: "dukungan", target: 10 },
+                    { label: "Kuis & Aksi", icon: "kuis", target: 11 }
+                  ].map(m => (
+                    <button
+                      key={m.label}
+                      onClick={() => setSlide(m.target)}
+                      className="pillowy-tile p-3 flex flex-col items-center gap-1.5 text-center cursor-pointer"
+                    >
+                      <ModuleIcon type={m.icon} className="w-10 h-10" />
+                      <span className="font-display text-xs font-bold text-navy-900">{m.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+
+          case 2:
+            return (
+              <div className="space-y-4 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                    SLIDE 2 / 14 · PETUNJUK &amp; ETIKA PENGGUNAAN
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Cara Menggunakan KarierKu Deck</h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {[
+                    { n: "01", t: "Navigasi Bebas & Konsisten", d: "Gunakan tombol Kembali, Lanjut, nomor slide di bawah, atau panah ← / → di keyboard." },
+                    { n: "02", t: "Klasikal & Mandiri", d: "Guru BK dapat menekan tombol Proyektor di kelas; siswa bisa mengisi refleksi pribadi secara mandiri." },
+                    { n: "03", t: "Simpan & Cetak PDF", d: "Di Slide 13 kamu dapat mencetak ringkasan refleksi menjadi PDF dan berkonsultasi via WhatsApp." }
+                  ].map(c => (
+                    <div key={c.n} className="pillowy-tile p-4 space-y-1.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-cobalt-500 text-white font-display text-xs font-bold">{c.n}</span>
+                      <h3 className="font-display text-base font-bold text-navy-900">{c.t}</h3>
+                      <p className="text-xs font-bold text-navy-500 leading-relaxed">{c.d}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-4 rounded-2xl bg-sunshine-50 border-2 border-sunshine-400 flex items-start gap-3">
+                  <span className="w-8 h-8 rounded-full bg-sunshine-400 text-navy-900 font-display font-bold flex items-center justify-center shrink-0">!</span>
+                  <div className="text-xs sm:text-sm font-bold text-navy-800 leading-relaxed">
+                    <strong>Catatan Etis Layanan BK (Bab 2.5):</strong> Media ini adalah <strong>alat bantu eksplorasi karier</strong>, bukan tes psikologis diagnosis dan tidak menentukan pilihan karier secara mutlak. Minat dapat terus berkembang dan keputusan akhir tetap didiskusikan bersama Guru BK serta keluarga.
+                  </div>
+                </div>
+              </div>
+            );
+
+          case 3:
+            return (
+              <div className="space-y-4 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                    SLIDE 3 / 14 · TUJUAN LAYANAN
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Apa yang Akan Kamu Dapatkan?</h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { tag: "Teori Holland (RIASEC)", title: "Mengenali Pola Aktivitas Minat", desc: "Memahami enam orientasi aktivitas karier (R-I-A-S-E-C) untuk menemukan bidang yang terasa menarik." },
+                    { tag: "Teori Perkembangan Super", title: "Menjelajahi & Membandingkan Pilihan", desc: "Melihat ragam jalur pendidikan lanjutan dan dunia kerja lalu membandingkannya secara objektif." },
+                    { tag: "Teori SCCT", title: "Memetakan Dukungan & Hambatan", desc: "Mengidentifikasi sumber dukungan, peluang beasiswa, serta langkah realistis mengatasi kendala." },
+                    { tag: "Tindak Lanjut Nyata", title: "Menyusun Satu Langkah Konkret", desc: "Menetapkan aksi sederhana yang dapat segera dilakukan setelah layanan informasi selesai." }
+                  ].map((item, idx) => (
+                    <div key={idx} className="pillowy-tile p-4 space-y-1.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-[11px] font-bold text-cobalt-700">
+                        {item.tag}
+                      </span>
+                      <h3 className="font-display text-base font-bold text-navy-900">{item.title}</h3>
+                      <p className="text-xs font-bold text-navy-500 leading-relaxed">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+
+          case 4:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      SLIDE 4 / 14 · PEMBUKA REFLEKTIF
+                    </span>
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-navy-900 mt-0.5">
+                      Tonton Video Motivasi &amp; Refleksi Awal
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                  <div className="lg:col-span-7 space-y-2">
+                    <div className="aspect-video w-full rounded-2xl overflow-hidden border-2 border-cobalt-200 bg-navy-900 shadow-md">
+                      <iframe
+                        src={toYoutubeEmbed(db.materials.videoUrl)}
+                        title={db.materials.videoTitle}
+                        className="w-full h-full"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="text-[11px] font-extrabold text-navy-500">{db.materials.videoTitle}</p>
+                  </div>
+
+                  <div className="lg:col-span-5 pillowy-tile p-4 space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <AeroMascot className="w-12 h-12" needleDeg={aeroDeg} jumping={aeroJumping} onClick={pokeAero} />
+                      <div className="font-display text-sm font-bold text-navy-900">
+                        Setelah menonton video di samping, insight apa yang paling kena buat kamu?
+                      </div>
+                    </div>
+                    <textarea
+                      rows={5}
+                      value={draft.videoNote}
+                      onChange={e => setDraft(prev => ({ ...prev, videoNote: e.target.value }))}
+                      placeholder="Contoh: Saya sadar tidak harus menunggu tahu bakat dulu, yang penting mulai mencoba dan belajar satu skill..."
+                      className="w-full p-3 text-xs sm:text-sm pillowy-input"
+                    />
+                    <div className="text-[11px] font-bold text-cobalt-600">
+                      +15 XP otomatis ditambahkan saat kamu menuliskan refleksi singkat!
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+
+          case 5:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                    SLIDE 5 / 14 · TEORI SUPER — KENALI DIRI
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Aktivitas Disukai, Kekuatan &amp; Nilai Pribadi</h2>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  <div className="pillowy-tile p-3.5 space-y-2">
+                    <div className="font-display text-sm font-bold text-navy-900">1. Aktivitas yang Sering Membuatmu Antusias</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SELF_ACTIVITIES.map(act => {
+                        const on = draft.activities.includes(act);
+                        return (
+                          <button
+                            key={act}
+                            type="button"
+                            onClick={() => toggleDraftArray("activities", act)}
+                            className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer transition ${
+                              on ? "bg-cobalt-500 text-white border-cobalt-700" : "bg-white text-navy-700 border-cobalt-100 hover:border-cobalt-300"
+                            }`}
+                          >
+                            {on ? "✓ " : ""}{act}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="pillowy-tile p-3.5 space-y-2">
+                    <div className="font-display text-sm font-bold text-navy-900">2. Kekuatan yang Ingin Kamu Kembangkan</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SELF_STRENGTHS.map(str => {
+                        const on = draft.strengths.includes(str);
+                        return (
+                          <button
+                            key={str}
+                            type="button"
+                            onClick={() => toggleDraftArray("strengths", str)}
+                            className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer transition ${
+                              on ? "bg-sunshine-400 text-navy-900 border-sunshine-600" : "bg-white text-navy-700 border-cobalt-100 hover:border-sunshine-400"
+                            }`}
+                          >
+                            {on ? "★ " : ""}{str}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pillowy-tile p-3.5 space-y-2">
+                  <div className="font-display text-sm font-bold text-navy-900">3. Nilai Hidup yang Penting Bagimu</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SELF_VALUES.map(val => {
+                      const on = draft.values.includes(val);
+                      return (
+                        <button
+                          key={val}
+                          type="button"
+                          onClick={() => toggleDraftArray("values", val)}
+                          className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer transition ${
+                            on ? "bg-navy-900 text-white border-navy-900" : "bg-white text-navy-700 border-cobalt-100"
+                          }`}
+                        >
+                          {val}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <input
+                    value={draft.selfNote}
+                    onChange={e => setDraft(prev => ({ ...prev, selfNote: e.target.value }))}
+                    placeholder="Catatan singkat: Hal baru apa yang ingin kamu coba pelajari semester ini?"
+                    className="w-full px-3.5 py-2 text-xs sm:text-sm pillowy-input mt-1"
+                  />
+                </div>
+              </div>
+            );
+
+          case 6: {
+            const activeItem = RIASEC_ITEMS.find(x => x.code === selectedRiasec) || RIASEC_ITEMS[0];
+            const activeScore = draft.riasec?.[selectedRiasec] || 2;
+            return (
+              <div className="space-y-3 fade-slide-up">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      SLIDE 6 / 14 · TEORI HOLLAND (RIASEC)
+                    </span>
+                    <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Eksplorasi Enam Orientasi Aktivitas Karier</h2>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-cobalt-50 border border-cobalt-200 text-[11px] font-extrabold text-cobalt-700">
+                    Refleksi Awal · Bukan Diagnosis
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                  <div className="lg:col-span-7 space-y-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {RIASEC_ITEMS.map(item => {
+                        const isSel = selectedRiasec === item.code;
+                        const sc = draft.riasec?.[item.code] || 2;
+                        return (
+                          <button
+                            key={item.code}
+                            type="button"
+                            onClick={() => setSelectedRiasec(item.code)}
+                            className={`p-2.5 rounded-2xl text-left cursor-pointer transition flex flex-col gap-1 ${
+                              isSel ? "pillowy-tile pillowy-tile-active" : "pillowy-tile"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <RiasecIcon code={item.code} className="w-8 h-8" />
+                              <span className="px-2 py-0.5 rounded-full bg-cobalt-500 text-white font-display text-[11px] font-bold">
+                                {sc}/4
+                              </span>
+                            </div>
+                            <div className="font-display text-sm font-bold text-navy-900 leading-tight">
+                              {item.code} · {item.name}
+                            </div>
+                            <div className="text-[11px] font-bold text-navy-500 leading-tight">{item.short}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-cobalt-50/90 border border-cobalt-200 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-display text-sm font-bold text-navy-900">
+                          {activeItem.code} · {activeItem.name}
+                        </div>
+                        <div className="flex gap-1">
+                          {[1, 2, 3, 4].map(lv => (
+                            <button
+                              key={lv}
+                              type="button"
+                              onClick={() => setDraft(prev => ({ ...prev, riasec: { ...prev.riasec, [activeItem.code]: lv } }))}
+                              className={`px-2.5 py-1 rounded-full font-display text-xs font-bold border-2 cursor-pointer ${
+                                activeScore === lv
+                                  ? "bg-cobalt-500 text-white border-cobalt-700"
+                                  : "bg-white text-navy-700 border-cobalt-100"
+                              }`}
+                            >
+                              {lv === 1 ? "Kurang" : lv === 2 ? "Biasa" : lv === 3 ? "Suka" : "Sangat"}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-xs font-bold text-navy-700">{activeItem.prompt}</p>
+                      <p className="text-[11px] font-bold text-navy-500">Contoh bidang: {activeItem.examples}</p>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 pillowy-tile p-3.5 space-y-2">
+                    <div className="font-display text-sm font-bold text-navy-900 text-center">Radar Refleksi Mandiri</div>
+                    <RiasecRadarSvg scores={draft.riasec} size={185} />
+                    <textarea
+                      rows={2}
+                      value={draft.riasecReason}
+                      onChange={e => setDraft(prev => ({ ...prev, riasecReason: e.target.value }))}
+                      placeholder="Tulis alasan singkat mengapa aktivitas terpilih menarik bagimu..."
+                      className="w-full px-3 py-2 text-xs pillowy-input"
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          case 7:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                    SLIDE 7 / 14 · PENDIDIKAN LANJUTAN &amp; QR PDF MATERI
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Jalur Pendidikan Lanjutan Setelah SMA</h2>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                  <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {EDUCATION_PATHS.map(p => (
+                      <div key={p.id} className="pillowy-tile p-3.5 flex flex-col justify-between gap-2">
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-sunshine-100 text-navy-900 font-display text-[11px] font-bold">
+                            {p.badge}
+                          </span>
+                          <h3 className="font-display text-base font-bold text-navy-900 mt-1">{p.title}</h3>
+                          <p className="text-xs font-bold text-navy-500 mt-0.5 leading-relaxed">{p.desc}</p>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {p.links.map(l => (
+                            <a
+                              key={l.url}
+                              href={l.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1 rounded-full bg-cobalt-50 border border-cobalt-200 text-[11px] font-extrabold text-cobalt-700 hover:bg-cobalt-100"
+                            >
+                              ↗ {l.label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="lg:col-span-4 rounded-2xl p-4 bg-sunshine-50 border-2 border-sunshine-400 flex flex-col items-center justify-between text-center gap-2.5">
+                    <div>
+                      <div className="font-display text-base font-bold text-navy-900">Scan QR: PDF Materi Karier</div>
+                      <p className="text-[11px] font-bold text-navy-500">Akses ringkasan PDF materi resmi di ponselmu.</p>
+                    </div>
+                    <div className="p-2.5 bg-white rounded-2xl border-2 border-navy-900 shadow-sm">
+                      <img
+                        src={qrImgUrl}
+                        alt="QR Code PDF Materi Karier"
+                        className="w-36 h-36 object-contain"
+                        onError={(e) => {
+                          e.currentTarget.src = "https://placehold.co/160x160/EFF6FF/0F2140?text=QR+PDF";
+                        }}
+                      />
+                    </div>
+                    <a
+                      href={db.materials.pdfQrUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full btn-pillowy btn-pillowy-blue py-2 text-xs"
+                    >
+                      Buka / Unduh PDF Materi ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+
+          case 8:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      SLIDE 8 / 14 · DUNIA KERJA &amp; KOMPETENSI
+                    </span>
+                    <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Kelompok Bidang Kerja Masa Kini</h2>
+                  </div>
+                  <span className="text-xs font-extrabold text-cobalt-600">
+                    Klik kartu untuk menandai bidang yang ingin kamu pelajari ({draft.savedCareers.length} ditandai)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {CAREER_CLUSTERS.map(c => {
+                    const saved = draft.savedCareers.includes(c.title);
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => toggleDraftArray("savedCareers", c.title)}
+                        className={`p-3.5 rounded-2xl text-left cursor-pointer transition space-y-1.5 ${
+                          saved ? "pillowy-tile pillowy-tile-active" : "pillowy-tile"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2.5 py-0.5 rounded-full bg-cobalt-500 text-white font-display text-[11px] font-bold">
+                            RIASEC {c.riasec}
+                          </span>
+                          <span className="text-xs font-extrabold text-navy-700">{saved ? "★ Ditandai" : "+ Tandai"}</span>
+                        </div>
+                        <h3 className="font-display text-base font-bold text-navy-900">{c.title}</h3>
+                        <p className="text-[11px] font-bold text-navy-500"><strong>Kompetensi:</strong> {c.skills}</p>
+                        <p className="text-[11px] font-extrabold text-cobalt-700">Profesi: {c.roles}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+
+          case 9:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                    SLIDE 9 / 14 · BANDINGKAN ALTERNATIF
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Lembar Pertimbangan 2 Pilihan Utama</h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {draft.alternatives.map((alt, idx) => (
+                    <div key={idx} className="pillowy-tile p-4 space-y-2.5">
+                      <div className="font-display text-base font-bold text-cobalt-600">Alternatif Pilihan #{idx + 1}</div>
+                      <input
+                        value={alt.option}
+                        onChange={e => {
+                          const next = [...draft.alternatives];
+                          next[idx] = { ...next[idx], option: e.target.value };
+                          setDraft(prev => ({ ...prev, alternatives: next }));
+                        }}
+                        placeholder={idx === 0 ? "Contoh: S1 Bimbingan & Konseling / PTN" : "Contoh: D4 Desain Grafis / Politeknik"}
+                        className="w-full px-3.5 py-2 text-xs sm:text-sm pillowy-input"
+                      />
+                      <div className="grid grid-cols-3 gap-2">
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-navy-500 mb-0.5">Minat</label>
+                          <select
+                            value={alt.minat}
+                            onChange={e => {
+                              const next = [...draft.alternatives];
+                              next[idx] = { ...next[idx], minat: e.target.value };
+                              setDraft(prev => ({ ...prev, alternatives: next }));
+                            }}
+                            className="w-full px-2 py-1.5 text-xs pillowy-input"
+                          >
+                            <option>Tinggi</option>
+                            <option>Sedang</option>
+                            <option>Masih Ragu</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-navy-500 mb-0.5">Biaya</label>
+                          <select
+                            value={alt.biaya}
+                            onChange={e => {
+                              const next = [...draft.alternatives];
+                              next[idx] = { ...next[idx], biaya: e.target.value };
+                              setDraft(prev => ({ ...prev, alternatives: next }));
+                            }}
+                            className="w-full px-2 py-1.5 text-xs pillowy-input"
+                          >
+                            <option>Terjangkau</option>
+                            <option>Perlu Beasiswa</option>
+                            <option>Cukup Tinggi</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-navy-500 mb-0.5">Lokasi</label>
+                          <select
+                            value={alt.lokasi}
+                            onChange={e => {
+                              const next = [...draft.alternatives];
+                              next[idx] = { ...next[idx], lokasi: e.target.value };
+                              setDraft(prev => ({ ...prev, alternatives: next }));
+                            }}
+                            className="w-full px-2 py-1.5 text-xs pillowy-input"
+                          >
+                            <option>Dalam Provinsi</option>
+                            <option>Luar Kota</option>
+                            <option>Fleksibel</option>
+                          </select>
+                        </div>
+                      </div>
+                      <input
+                        value={alt.nilai}
+                        onChange={e => {
+                          const next = [...draft.alternatives];
+                          next[idx] = { ...next[idx], nilai: e.target.value };
+                          setDraft(prev => ({ ...prev, alternatives: next }));
+                        }}
+                        placeholder="Catatan prospek, kemampuan, atau kesesuaian nilai pribadi..."
+                        className="w-full px-3 py-2 text-xs pillowy-input"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+
+          case 10:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                    SLIDE 10 / 14 · TEORI SCCT — DUKUNGAN &amp; HAMBATAN
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Peta Dukungan &amp; Strategi Menghadapi Kendala</h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div className="pillowy-tile p-4 space-y-2">
+                    <div className="font-display text-sm font-bold text-cobalt-700">Sumber Dukungan yang Tersedia</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SCCT_SUPPORTS.map(sp => {
+                        const on = draft.supports.includes(sp);
+                        return (
+                          <button
+                            key={sp}
+                            type="button"
+                            onClick={() => toggleDraftArray("supports", sp)}
+                            className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer ${
+                              on ? "bg-cobalt-500 text-white border-cobalt-700" : "bg-white text-navy-700 border-cobalt-100"
+                            }`}
+                          >
+                            {on ? "✓ " : ""}{sp}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="pillowy-tile p-4 space-y-2">
+                    <div className="font-display text-sm font-bold text-sunshine-700">Hambatan yang Mungkin Dihadapi (Wajar &amp; Bisa Dicari Solusinya)</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SCCT_OBSTACLES.map(ob => {
+                        const on = draft.obstacles.includes(ob);
+                        return (
+                          <button
+                            key={ob}
+                            type="button"
+                            onClick={() => toggleDraftArray("obstacles", ob)}
+                            className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer ${
+                              on ? "bg-sunshine-400 text-navy-900 border-sunshine-600" : "bg-white text-navy-700 border-cobalt-100"
+                            }`}
+                          >
+                            {ob}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pillowy-tile p-3.5 space-y-1.5">
+                  <div className="font-display text-sm font-bold text-navy-900">Strategi Realistis (Misalnya Beasiswa, Diskusi Keluarga, atau Bimbingan BK)</div>
+                  <textarea
+                    rows={2}
+                    value={draft.scctStrategy}
+                    onChange={e => setDraft(prev => ({ ...prev, scctStrategy: e.target.value }))}
+                    placeholder="Contoh: Mencari info KIP Kuliah bersama Guru BK dan berdiskusi santai dengan orang tua..."
+                    className="w-full px-3.5 py-2 text-xs sm:text-sm pillowy-input"
+                  />
+                </div>
+              </div>
+            );
+
+          case 11:
+            return (
+              <div className="space-y-3 fade-slide-up">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                      SLIDE 11 / 14 · KUIS PEMAHAMAN FORMATIF
+                    </span>
+                    <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Cek Pemahaman Eksplorasi Karier</h2>
+                  </div>
+                  <span className="px-3.5 py-1 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                    Skor Saat Ini: {quizCorrectCount}/{QUIZ_QUESTIONS.length} ({quizScorePct}%)
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {QUIZ_QUESTIONS.map((q, idx) => {
+                    const picked = draft.quizAnswers?.[q.id];
+                    const answered = picked !== undefined;
+                    const isRight = picked === q.answer;
+                    return (
+                      <div key={q.id} className="pillowy-tile p-3.5 space-y-2">
+                        <p className="text-xs sm:text-sm font-extrabold text-navy-900">{idx + 1}. {q.q}</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                          {q.options.map((opt, oi) => (
+                            <button
+                              key={oi}
+                              type="button"
+                              onClick={() => {
+                                setDraft(prev => ({
+                                  ...prev,
+                                  quizAnswers: { ...(prev.quizAnswers || {}), [q.id]: oi }
+                                }));
+                                if (oi === q.answer) pokeAero();
+                              }}
+                              className={`px-3 py-2 rounded-xl text-left text-xs font-bold border-2 cursor-pointer transition ${
+                                picked === oi
+                                  ? oi === q.answer
+                                    ? "bg-cobalt-500 text-white border-cobalt-700"
+                                    : "bg-sunshine-100 text-navy-900 border-sunshine-500"
+                                  : "bg-white text-navy-700 border-cobalt-100 hover:border-cobalt-300"
+                              }`}
+                            >
+                              {String.fromCharCode(65 + oi)}. {opt}
+                            </button>
+                          ))}
+                        </div>
+                        {answered && (
+                          <div className={`p-2.5 rounded-xl text-xs font-bold ${isRight ? "bg-cobalt-50 text-cobalt-700" : "bg-sunshine-50 text-navy-800"}`}>
+                            {isRight ? "✓ " : "💡 Penguatan: "}{q.feedback}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+
+          case 12:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                    SLIDE 12 / 14 · RENCANA TINDAK LANJUT
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Susun Langkah Kecil Pertamamu</h2>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <div className="lg:col-span-7 pillowy-tile p-4 space-y-3">
+                    <div>
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">1. Satu Langkah Konkret Minggu Ini</label>
+                      <input
+                        value={draft.actionStep}
+                        onChange={e => setDraft(prev => ({ ...prev, actionStep: e.target.value }))}
+                        placeholder="Contoh: Membaca syarat SNBP dan prospek 2 prodi pilihan saya"
+                        className="w-full px-3.5 py-2 text-sm pillowy-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">2. Satu Informasi Resmi yang Masih Perlu Dicari</label>
+                      <input
+                        value={draft.actionInfo}
+                        onChange={e => setDraft(prev => ({ ...prev, actionInfo: e.target.value }))}
+                        placeholder="Contoh: Kuota beasiswa KIP Kuliah dan akreditasi prodi di BAN-PT"
+                        className="w-full px-3.5 py-2 text-sm pillowy-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-extrabold text-navy-700 mb-1">3. Satu Orang yang Akan Diajak Berdiskusi</label>
+                      <input
+                        value={draft.actionPerson}
+                        onChange={e => setDraft(prev => ({ ...prev, actionPerson: e.target.value }))}
+                        placeholder={`Contoh: Ibu ${db.materials.bkName} (Guru BK) atau Orang Tua`}
+                        className="w-full px-3.5 py-2 text-sm pillowy-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 pillowy-tile p-4 flex flex-col justify-between space-y-3">
+                    <div className="space-y-2">
+                      <div className="font-display text-sm font-bold text-navy-900">Checklist Komitmen Ringan</div>
+                      {[
+                        "Saya akan mengecek minimal 1 portal resmi pendidikan/karier.",
+                        "Saya siap mendiskusikan rencana ini tanpa terburu-buru.",
+                        "Saya bersedia memperbarui rencana saat minat saya berkembang."
+                      ].map((label, idx) => (
+                        <label key={idx} className="flex items-start gap-2.5 p-2 rounded-xl bg-cobalt-50/70 cursor-pointer text-xs font-bold text-navy-800">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(draft.commitChecks?.[idx])}
+                            onChange={() => {
+                              const next = [...(draft.commitChecks || [false, false, false])];
+                              next[idx] = !next[idx];
+                              setDraft(prev => ({ ...prev, commitChecks: next }));
+                            }}
+                            className="mt-0.5 accent-cobalt-500 w-4 h-4"
+                          />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { triggerConfetti(); setSlide(13); }}
+                      className="w-full btn-pillowy btn-pillowy-blue py-2.5 text-sm"
+                    >
+                      Lihat Ringkasan &amp; Konsultasi →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+
+          case 13:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      SLIDE 13 / 14 · RINGKASAN &amp; KONSULTASI BK
+                    </span>
+                    <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">
+                      Ringkasan Eksplorasi — {currentStudent?.name || "Siswa SMA"}
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap gap-2 no-print">
+                    <button onClick={() => window.print()} className="btn-pillowy btn-pillowy-white px-4 py-1.5 text-xs">
+                      Cetak / Simpan PDF
+                    </button>
+                    <a
+                      href={waLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-pillowy btn-pillowy-amber px-4 py-1.5 text-xs"
+                    >
+                      Konsultasi WA Ibu {db.materials.bkName}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                  <div className="lg:col-span-4 pillowy-tile print-card p-3.5 text-center space-y-1">
+                    <div className="font-display text-sm font-bold text-navy-900">Profil Eksplorasi RIASEC</div>
+                    <RiasecRadarSvg scores={draft.riasec} size={175} />
+                    <div className="text-xs font-extrabold text-cobalt-600">Dominan Awal: {topRiasec}</div>
+                  </div>
+
+                  <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
+                    <div className="pillowy-tile print-card p-3.5 space-y-1">
+                      <div className="font-display text-sm text-cobalt-700">Kenali Diri</div>
+                      <p><strong>Aktivitas:</strong> {draft.activities.join(", ") || "-"}</p>
+                      <p><strong>Kekuatan:</strong> {draft.strengths.join(", ") || "-"}</p>
+                    </div>
+                    <div className="pillowy-tile print-card p-3.5 space-y-1">
+                      <div className="font-display text-sm text-sunshine-700">Eksplorasi &amp; Kuis</div>
+                      <p><strong>Bidang Ditandai:</strong> {draft.savedCareers.join(", ") || "-"}</p>
+                      <p><strong>Skor Kuis:</strong> {quizScorePct}% ({studentXp} XP)</p>
+                    </div>
+                    <div className="pillowy-tile print-card p-3.5 space-y-1 sm:col-span-2">
+                      <div className="font-display text-sm text-navy-900">Rencana Tindak Lanjut &amp; Kontak Konsultasi</div>
+                      <p><strong>Langkah Konkret:</strong> {draft.actionStep || "Belum diisi"}</p>
+                      <p><strong>Info Dicari:</strong> {draft.actionInfo || "-"} · <strong>Teman Diskusi:</strong> {draft.actionPerson || `Ibu ${db.materials.bkName}`}</p>
+                      <p className="text-cobalt-700 pt-1">
+                        Butuh konsultasi lebih lanjut? Hubungi <strong>Ibu {db.materials.bkName}</strong> di <strong>{db.materials.bkWa}</strong>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+
+          case 14:
+          default:
+            return (
+              <div className="space-y-3.5 fade-slide-up">
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 font-display text-xs font-bold text-cobalt-700">
+                    SLIDE 14 / 14 · REFERENSI &amp; SUMBER RUJUKAN
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-0.5">Daftar Pustaka &amp; Identitas Pengembang</h2>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <div className="lg:col-span-8 pillowy-tile p-4 space-y-1.5">
+                    <div className="font-display text-sm font-bold text-navy-900 mb-1">Rujukan Teori Bimbingan Karier &amp; Multimedia</div>
+                    <ol className="list-decimal list-inside space-y-1 text-[11px] sm:text-xs font-bold text-navy-700 leading-relaxed">
+                      {REFERENCES_LIST.map((ref, i) => <li key={i}>{ref}</li>)}
+                    </ol>
+                  </div>
+                  <div className="lg:col-span-4 pillowy-tile p-4 flex flex-col justify-between space-y-3 bg-sunshine-50/70">
+                    <div className="space-y-2">
+                      <div className="font-display text-base font-bold text-navy-900">Identitas Pengembang</div>
+                      <p className="text-xs font-bold text-navy-700 leading-relaxed">
+                        <strong>Zuraida Mikyal (2411080109)</strong><br />
+                        Prodi Bimbingan dan Konseling Pendidikan Islam, UIN Raden Intan Lampung
+                      </p>
+                      <p className="text-xs font-bold text-navy-700 leading-relaxed">
+                        <strong>Muhammad Syafiqul Falakh</strong><br />
+                        Institut Teknologi Sumatera
+                      </p>
+                    </div>
+                    <button onClick={() => setSlide(1)} className="w-full btn-pillowy btn-pillowy-blue py-2 text-xs">
+                      ↺ Kembali ke Menu Utama
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+        }
+      };
+
+      /* =====================================================================
+         10. ROUTING UTAMA, LANDING PAGE, DECK, MODAL LOGIN & TOAST
+         ===================================================================== */
+      return (
+        <>
+          {view === "publicForm" && (
+            <PublicInstrumentForm
+              formType={publicFormType}
+              done={publicFormDone}
+              sbConnected={sbConnected}
+              onSubmit={submitPublicInstrument}
+              onBackHome={logoutAll}
+            />
+          )}
+
+          {view === "bk" && (
+            <BkPortalPanel
+              db={db}
+              currentBk={currentBk}
+              sbConnected={sbConnected}
+              onLogout={logoutAll}
+              onOpenDetail={setDetailModalStudent}
+              onOpenPublicForm={openPublicFormDirect}
+              onCopyFormLink={copyPublicFormLink}
+              onSaveMaterials={saveMaterials}
+              onSyncNow={() => syncFromSupabase(false)}
+              addToast={addToast}
+            />
+          )}
+
+          {view === "admin" && (
+            <AdminPortalPanel
+              db={db}
+              sbConnected={sbConnected}
+              onLogout={logoutAll}
+              onSyncNow={() => syncFromSupabase(false)}
+              onAddSchool={(name, city) => {
+                const nextSchools = [...db.schools, { id: `sch-${Date.now()}`, name, city }];
+                setDb(prev => ({ ...prev, schools: nextSchools }));
+                syncSchoolsStaff(nextSchools, null);
+                pushLog("Tambah Sekolah", `Sekolah ${name} ditambahkan.`, "Admin");
+                addToast("Sekolah ditambahkan & disinkronkan.", "success");
+              }}
+              onDeleteSchool={(id) => {
+                const nextSchools = db.schools.filter(s => s.id !== id);
+                setDb(prev => ({ ...prev, schools: nextSchools }));
+                syncSchoolsStaff(nextSchools, null);
+                addToast("Sekolah dihapus.", "info");
+              }}
+              onAddBk={(name, username, password) => {
+                const nextStaff = [
+                  ...db.bkAccounts,
+                  { id: `bk-${Date.now()}`, name, username, password, school: db.schools[0]?.name || "SMA", status: "Aktif" }
+                ];
+                setDb(prev => ({ ...prev, bkAccounts: nextStaff }));
+                syncSchoolsStaff(null, nextStaff);
+                pushLog("Tambah Akun BK", `Akun Guru BK ${name} dibuat.`, "Admin");
+                addToast("Akun Guru BK ditambahkan & disinkronkan.", "success");
+              }}
+              onDeleteBk={(id) => {
+                const nextStaff = db.bkAccounts.filter(b => b.id !== id);
+                setDb(prev => ({ ...prev, bkAccounts: nextStaff }));
+                syncSchoolsStaff(null, nextStaff);
+                addToast("Akun Guru BK dihapus.", "info");
+              }}
+              onDeleteStudent={(nis) => {
+                setDb(prev => ({
+                  ...prev,
+                  students: prev.students.filter(s => s.nis !== nis),
+                  submissions: prev.submissions.filter(s => s.nis !== nis)
+                }));
+                if (sbRef.current && sbConnected) {
+                  sbRef.current.from(SUPABASE_CONFIG.tables.students).delete().eq("nis", nis).then(() => {}).catch(() => {});
+                  sbRef.current.from(SUPABASE_CONFIG.tables.submissions).delete().eq("student_nis", nis).then(() => {}).catch(() => {});
+                }
+                addToast("Akun siswa dihapus.", "info");
+              }}
+            />
+          )}
+
+          {view === "landing" && (
+            <div className="min-h-screen flex flex-col justify-between">
+              {/* Compact Floating Pillowy Navbar */}
+              <div className="w-[92%] max-w-[1200px] mx-auto mt-3 mb-2">
+                <header className="pillowy-nav h-[56px] px-5 flex items-center justify-between gap-3">
+                  <BrandLogo />
+                  <div className="flex items-center gap-2.5">
+                    <div className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cobalt-50 border border-cobalt-100 text-xs font-extrabold text-navy-700">
+                      <span className={`w-2 h-2 rounded-full ${sbConnected ? "bg-cobalt-500" : "bg-sunshine-500"}`} />
+                      <span>{sbConnected ? "Terhubung ke Supabase" : "Mode Lokal · Siap Supabase"}</span>
+                    </div>
+                    <button onClick={() => openAuth("siswa")} className="btn-pillowy btn-pillowy-blue px-5 py-2 text-sm">
+                      Masuk / Daftar
+                    </button>
+                  </div>
+                </header>
+              </div>
+
+              {/* Balanced Single-Screen Desktop Hero */}
+              <main className="w-[92%] max-w-[1200px] mx-auto flex-1 flex items-center py-4">
+                <section className="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                  <div className="lg:col-span-6 space-y-4 fade-slide-up">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-sunshine-400 text-navy-900 font-display text-xs font-bold shadow-xs">
+                      Media PowerPoint Interaktif · Layanan Informasi Karier SMA
+                    </span>
+                    <h1 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-navy-900 leading-[1.15]">
+                      Jelajahi Arah Kariermu Lewat <span className="text-cobalt-500">Deck Interaktif!</span>
+                    </h1>
+                    <p className="text-sm sm:text-[15px] font-bold text-navy-500 leading-relaxed max-w-[480px]">
+                      Kenali minat RIASEC, bandingkan jalur pendidikan lanjutan, dan susun rencana masa depanmu melalui 14 slide interaktif bersama Guru BK.
+                    </p>
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <button onClick={() => openAuth("siswa")} className="btn-pillowy btn-pillowy-blue px-6 py-2.5 text-sm sm:text-[15px]">
+                        Mulai Eksplorasi →
+                      </button>
+                      <button
+                        onClick={() => { setProjectorGuest(true); setSlide(1); setView("deck"); }}
+                        className="btn-pillowy btn-pillowy-amber px-6 py-2.5 text-sm sm:text-[15px]"
+                      >
+                        ▶ Mode Proyektor
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pt-0.5">
+                      {["14 Slide Interaktif", "Video Motivasi", "QR PDF Materi"].map(pill => (
+                        <span key={pill} className="pillowy-tile px-3 py-1 text-xs font-extrabold text-navy-700">
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Neat Pillowy 3D White Showcase Card */}
+                  <div className="lg:col-span-6 pillowy-stage p-5 rounded-[26px] fade-slide-up">
+                    <div className="flex items-center gap-3.5 p-3 rounded-2xl mb-3.5 bg-cobalt-50/80 border border-cobalt-100">
+                      <AeroMascot className="w-20 h-20" needleDeg={aeroDeg} jumping={aeroJumping} onClick={pokeAero} />
+                      <div className="space-y-1">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-cobalt-200 font-display text-[11px] font-bold text-cobalt-700">
+                          AERO · Maskot KarierKu Deck
+                        </span>
+                        <p className="text-xs sm:text-sm font-extrabold text-navy-900 leading-snug">{AERO_TIPS[aeroTipIdx]}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {[
+                        { label: "Kenali Diri", icon: "kenali", target: 5 },
+                        { label: "RIASEC", icon: "riasec", target: 6 },
+                        { label: "Studi Lanjut", icon: "pendidikan", target: 7 },
+                        { label: "Dunia Kerja", icon: "kerja", target: 8 },
+                        { label: "Peta Dukungan", icon: "dukungan", target: 10 },
+                        { label: "Kuis & Aksi", icon: "kuis", target: 11 }
+                      ].map(m => (
+                        <button
+                          key={m.label}
+                          onClick={() => { setProjectorGuest(true); setSlide(m.target); setView("deck"); }}
+                          className="pillowy-tile p-3 rounded-2xl flex flex-col items-center gap-1.5 text-center cursor-pointer"
+                        >
+                          <ModuleIcon type={m.icon} className="w-10 h-10" />
+                          <span className="font-display text-xs sm:text-[13px] font-bold text-navy-900 leading-tight">{m.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </main>
+              <FooterStrip />
+            </div>
+          )}
+
+          {view === "deck" && (
+            <div className="min-h-screen flex flex-col justify-between">
+              {/* Top Compact Floating Pillowy Navbar */}
+              <div className="w-[92%] max-w-[1200px] mx-auto mt-3 mb-2 no-print">
+                <header className="pillowy-nav h-[56px] px-5 flex items-center justify-between gap-3">
+                  <BrandLogo />
+                  <div className="flex items-center gap-2">
+                    <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-full bg-cobalt-50 border border-cobalt-100">
+                      <span className="font-display text-xs font-bold text-navy-900">Slide {slide} / 14</span>
+                      <div className="w-24 h-2 rounded-full bg-white overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-cobalt-500 to-sunshine-500 rounded-full transition-all duration-300"
+                          style={{ width: `${Math.round((slide / 14) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-sunshine-100 border border-sunshine-400 font-display text-xs font-bold text-navy-900">
+                      {studentXp} XP
+                    </span>
+                    <button onClick={toggleFullscreen} className="btn-pillowy btn-pillowy-amber px-3.5 py-1.5 text-xs">Proyektor</button>
+                    <button onClick={() => window.print()} className="hidden sm:inline-flex btn-pillowy btn-pillowy-white px-3.5 py-1.5 text-xs">Cetak PDF</button>
+                    <button onClick={logoutAll} className="btn-pillowy btn-pillowy-white px-3.5 py-1.5 text-xs">
+                      {projectorGuest ? "Beranda" : "Keluar"}
+                    </button>
+                  </div>
+                </header>
+              </div>
+
+              {/* Balanced Central 16:9 Pillowy Stage */}
+              <main className="w-[92%] max-w-[1200px] mx-auto flex-1 flex items-center py-2">
+                <div className="pillowy-stage w-full min-h-[480px] lg:min-h-[515px] max-h-[640px] overflow-y-auto p-6 lg:p-7 rounded-[26px] flex flex-col justify-between">
+                  {renderSlideContent()}
+                </div>
+              </main>
+
+              {/* Bottom Compact Floating Pillowy Dock */}
+              <div className="w-[92%] max-w-[1200px] mx-auto mb-2.5 no-print">
+                <div className="pillowy-nav px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <button onClick={() => setSlide(1)} className="btn-pillowy btn-pillowy-white px-4 py-1.5 text-sm">Menu Utama</button>
+                  <div className="hidden md:flex items-center gap-1">
+                    {SLIDE_TITLES.map((t, i) => (
+                      <button
+                        key={i}
+                        title={`Slide ${i + 1}: ${t}`}
+                        onClick={() => setSlide(i + 1)}
+                        className={`w-7 h-7 rounded-full font-display text-xs font-bold transition cursor-pointer ${
+                          slide === i + 1 ? "bg-cobalt-500 text-white shadow-sm scale-105" : "bg-cobalt-50 text-navy-500 hover:bg-cobalt-100"
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => setSlide(s => Math.max(1, s - 1))} disabled={slide === 1} className="btn-pillowy btn-pillowy-white px-4 py-1.5 text-sm">
+                      ← Kembali
+                    </button>
+                    <button onClick={() => setSlide(s => Math.min(14, s + 1))} disabled={slide === 14} className="btn-pillowy btn-pillowy-blue px-4 py-1.5 text-sm">
+                      Lanjut →
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <FooterStrip />
+            </div>
+          )}
+
+          {/* MODAL LOGIN 3 PERAN (BERSIH TANPA BOCORAN KREDENSIAL) */}
+          {authOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/55 backdrop-blur-xs">
+              <div className="pillowy-card w-full max-w-md p-6 relative max-h-[92vh] overflow-y-auto fade-slide-up">
+                <button
+                  onClick={() => setAuthOpen(false)}
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-cobalt-50 flex items-center justify-center text-navy-700 font-bold cursor-pointer"
+                  aria-label="Tutup"
+                >
+                  ✕
+                </button>
+                <div className="mb-4">
+                  <span className="px-3 py-0.5 rounded-full bg-cobalt-50 border border-cobalt-200 text-cobalt-700 font-display text-xs font-bold">
+                    Portal Akses
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-navy-900 mt-1">Masuk KarierKu Deck</h2>
+                </div>
+
+                <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-cobalt-50 border border-cobalt-100 mb-4">
+                  {[{ id: "siswa", l: "Siswa" }, { id: "gurubk", l: "Guru BK" }, { id: "admin", l: "Admin" }].map(r => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => { setAuthRole(r.id); setAuthErr(""); }}
+                      className={`py-2 rounded-full font-display text-xs md:text-sm font-bold cursor-pointer ${
+                        authRole === r.id ? "bg-cobalt-500 text-white" : "text-navy-500"
+                      }`}
+                    >
+                      {r.l}
+                    </button>
+                  ))}
+                </div>
+
+                {authRole === "siswa" ? (
+                  <div className="space-y-3.5">
+                    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-cobalt-50 border border-cobalt-100">
+                      <button
+                        type="button"
+                        onClick={() => { setSiswaTab("login"); setAuthErr(""); }}
+                        className={`py-1.5 rounded-full font-display text-xs md:text-sm font-bold cursor-pointer ${
+                          siswaTab === "login" ? "bg-white text-navy-900 shadow-xs" : "text-navy-500"
+                        }`}
+                      >
+                        Masuk
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setSiswaTab("register"); setAuthErr(""); }}
+                        className={`py-1.5 rounded-full font-display text-xs md:text-sm font-bold cursor-pointer ${
+                          siswaTab === "register" ? "bg-white text-navy-900 shadow-xs" : "text-navy-500"
+                        }`}
+                      >
+                        Daftar Mandiri
+                      </button>
+                    </div>
+
+                    {siswaTab === "login" ? (
+                      <form onSubmit={handleStudentLogin} className="space-y-3" autoComplete="off">
+                        <input value={loginNis} onChange={e => setLoginNis(e.target.value)} required placeholder="NIS / Username" className="w-full px-4 py-2.5 text-sm pillowy-input" />
+                        <div className="relative">
+                          <input value={loginPass} onChange={e => setLoginPass(e.target.value)} type={showPass ? "text" : "password"} required placeholder="Kata Sandi" className="w-full px-4 py-2.5 pr-11 text-sm pillowy-input" />
+                          <button type="button" onClick={() => setShowPass(v => !v)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-navy-500 cursor-pointer">
+                            <EyeIcon visible={showPass} />
+                          </button>
+                        </div>
+                        {authErr && <p className="text-xs font-bold text-red-600">{authErr}</p>}
+                        <button type="submit" className="w-full btn-pillowy btn-pillowy-blue py-3 text-base">Masuk ke Slide Deck →</button>
+                      </form>
+                    ) : (
+                      <form onSubmit={handleStudentRegister} className="space-y-3" autoComplete="off">
+                        <div className="grid grid-cols-2 gap-2.5">
+                          <input value={regNis} onChange={e => setRegNis(e.target.value)} required placeholder="NIS / Username" className="px-3.5 py-2.5 text-sm pillowy-input" />
+                          <select value={regKelas} onChange={e => setRegKelas(e.target.value)} className="px-3.5 py-2.5 text-sm pillowy-input">
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII">Kelas XII</option>
+                          </select>
+                        </div>
+                        <input value={regName} onChange={e => setRegName(e.target.value)} required placeholder="Nama / Inisial" className="w-full px-4 py-2.5 text-sm pillowy-input" />
+                        <select value={regSchool} onChange={e => setRegSchool(e.target.value)} className="w-full px-4 py-2.5 text-sm pillowy-input">
+                          {db.schools.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                        </select>
+                        <div className="relative">
+                          <input value={regPass} onChange={e => setRegPass(e.target.value)} type={showPass ? "text" : "password"} required minLength={4} placeholder="Buat Kata Sandi" className="w-full px-4 py-2.5 pr-11 text-sm pillowy-input" />
+                          <button type="button" onClick={() => setShowPass(v => !v)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-navy-500 cursor-pointer">
+                            <EyeIcon visible={showPass} />
+                          </button>
+                        </div>
+                        {authErr && <p className="text-xs font-bold text-red-600">{authErr}</p>}
+                        <button type="submit" className="w-full btn-pillowy btn-pillowy-amber py-3 text-base">Daftar &amp; Mulai Eksplorasi</button>
+                      </form>
+                    )}
+                  </div>
+                ) : (
+                  <form onSubmit={handleStaffLogin} className="space-y-3" autoComplete="off">
+                    <input value={staffUser} onChange={e => setStaffUser(e.target.value)} required placeholder="Username" className="w-full px-4 py-2.5 text-sm pillowy-input" />
+                    <div className="relative">
+                      <input value={staffPass} onChange={e => setStaffPass(e.target.value)} type={showPass ? "text" : "password"} required placeholder="Kata Sandi" className="w-full px-4 py-2.5 pr-11 text-sm pillowy-input" />
+                      <button type="button" onClick={() => setShowPass(v => !v)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-navy-500 cursor-pointer">
+                        <EyeIcon visible={showPass} />
+                      </button>
+                    </div>
+                    {authErr && <p className="text-xs font-bold text-red-600">{authErr}</p>}
+                    <button type="submit" className={`w-full btn-pillowy py-3 text-base ${authRole === "gurubk" ? "btn-pillowy-blue" : "btn-pillowy-amber"}`}>
+                      {authRole === "gurubk" ? "Masuk Portal Guru BK" : "Masuk Dashboard Admin"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* MODAL DETAIL SISWA */}
+          {detailModalStudent && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/55 backdrop-blur-xs">
+              <div className="pillowy-card w-full max-w-xl p-6 relative space-y-4 fade-slide-up">
+                <button
+                  onClick={() => setDetailModalStudent(null)}
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-cobalt-50 flex items-center justify-center text-navy-700 font-bold cursor-pointer"
+                >
+                  ✕
+                </button>
+                <h3 className="font-display text-xl font-bold text-navy-900">
+                  {detailModalStudent.studentName} · Kelas {detailModalStudent.kelas}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div className="sm:col-span-5">
+                    <RiasecRadarSvg scores={detailModalStudent.draft?.riasec} size={185} />
+                  </div>
+                  <div className="sm:col-span-7 space-y-2.5 text-sm font-bold">
+                    <div className="p-3 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                      <strong>Kekuatan:</strong> {(detailModalStudent.draft?.strengths || []).join(", ") || "-"}
+                    </div>
+                    <div className="p-3 rounded-2xl bg-sunshine-50 border border-sunshine-200">
+                      <strong>Langkah Konkret:</strong> {detailModalStudent.draft?.actionStep || "-"}
+                    </div>
+                    <div className="p-3 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                      <strong>Dukungan:</strong> {(detailModalStudent.draft?.supports || []).join(", ") || "-"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TOAST NOTIFICATIONS */}
+          <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs pointer-events-none no-print">
+            {toasts.map(t => (
+              <div
+                key={t.id}
+                className={`pointer-events-auto px-5 py-3 rounded-full border-2 shadow-lg font-display text-sm font-semibold fade-slide-up ${
+                  t.type === "success"
+                    ? "bg-cobalt-500 text-white border-cobalt-700"
+                    : t.type === "warn"
+                      ? "bg-sunshine-400 text-navy-900 border-sunshine-600"
+                      : "bg-navy-900 text-white border-navy-700"
+                }`}
+              >
+                {t.msg}
+              </div>
+            ))}
+          </div>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    );
+  </script>
+</body>
+</html>
